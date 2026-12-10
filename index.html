@@ -1,0 +1,3631 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Happy Birthday, Love! — Royal Purple Scrapbook</title>
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & STRICT TYPOGRAPHY (Georgia, Trebuchet MS, Arial ONLY)
+       ========================================================================== */
+    :root {
+      --bg-midnight: #140622;
+      --bg-plum: #230b3b;
+      --bg-royal: #321054;
+      --accent-amethyst: #7c3aed;
+      --accent-orchid: #a855f7;
+      --accent-lilac: #c084fc;
+      --accent-magenta: #c026d3;
+      --accent-gold: #f5d08a;
+
+      --paper-light: #f6f0ff;
+      --paper-cream: #ede3ff;
+      --paper-border: rgba(124, 58, 237, 0.28);
+      --paper-shadow: rgba(14, 3, 28, 0.62);
+
+      --ink-dark: #250b3e;
+      --ink-soft: #4e2a73;
+      --white: #fcfaff;
+
+      --font-serif: Georgia, serif;
+      --font-ui: 'Trebuchet MS', sans-serif;
+      --font-meta: Arial, sans-serif;
+
+      --nav-height: 38px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: rgba(192, 132, 252, 0.25);
+    }
+
+    html, body {
+      width: 100%;
+      max-width: 100vw;
+      height: 100dvh;
+      overflow: hidden;
+      overflow-x: hidden;
+      background-color: var(--bg-midnight);
+      color: var(--white);
+      font-family: var(--font-ui);
+      font-size: 16px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ==========================================================================
+       2. ROYAL PURPLE VELVET & ANIMATED AURORA STAGE
+       ========================================================================== */
+    .stage {
+      position: relative;
+      width: 100%;
+      max-width: 100vw;
+      height: 100dvh;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 18% 20%, rgba(124, 58, 237, 0.42) 0%, transparent 52%),
+        radial-gradient(circle at 82% 78%, rgba(192, 38, 211, 0.32) 0%, transparent 56%),
+        linear-gradient(145deg, var(--bg-midnight) 0%, var(--bg-plum) 48%, var(--bg-royal) 100%);
+    }
+
+    /* Animated Aurora Glow Layer */
+    .aurora-layer {
+      position: fixed;
+      inset: -20%;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(circle at 30% 35%, rgba(168, 85, 247, 0.28) 0%, transparent 45%),
+        radial-gradient(circle at 72% 65%, rgba(192, 38, 211, 0.24) 0%, transparent 48%),
+        radial-gradient(circle at 50% 90%, rgba(124, 58, 237, 0.28) 0%, transparent 50%);
+      animation: auroraDrift 14s ease-in-out infinite alternate;
+    }
+
+    @keyframes auroraDrift {
+      0% { transform: translate3d(-3%, -2%, 0) scale(1); }
+      50% { transform: translate3d(3%, 2%, 0) scale(1.06); }
+      100% { transform: translate3d(-2%, 3%, 0) scale(1.02); }
+    }
+
+    /* Subtle Woven Velvet Fabric Texture */
+    .stage::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.2;
+      background-image:
+        repeating-linear-gradient(45deg, rgba(255,255,255,0.035) 0px, rgba(255,255,255,0.035) 1px, transparent 1px, transparent 4px),
+        repeating-linear-gradient(-45deg, rgba(0,0,0,0.22) 0px, rgba(0,0,0,0.22) 1px, transparent 1px, transparent 4px);
+    }
+
+    /* Full-Screen 60fps Ambient Canvas (Petals, Stardust, Bokeh, Hearts) */
+    #ambientCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* Stardust Shimmer Sweep on Page Transition */
+    .shimmer-sweep {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 35;
+      opacity: 0;
+      background: linear-gradient(115deg, transparent 20%, rgba(245, 208, 138, 0.16) 45%, rgba(192, 132, 252, 0.25) 55%, transparent 80%);
+      transform: translateX(-100%);
+    }
+
+    .shimmer-sweep.active {
+      animation: sweepAcross 0.65s ease-out forwards;
+    }
+
+    @keyframes sweepAcross {
+      0% { opacity: 0; transform: translateX(-100%); }
+      35% { opacity: 1; }
+      100% { opacity: 0; transform: translateX(100%); }
+    }
+
+    /* ==========================================================================
+       3. SCREEN CONTAINER & DREAMY PAGE TRANSITIONS
+       ========================================================================== */
+    .screen {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      max-width: 100vw;
+      z-index: 4;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 18px 14px calc(var(--nav-height) + env(safe-area-inset-bottom, 16px) + 28px);
+      opacity: 0;
+      visibility: hidden;
+      transform: scale(0.97) translateY(12px);
+      filter: blur(4px);
+      transition: opacity 0.48s ease, transform 0.48s ease, filter 0.48s ease, visibility 0.48s;
+      overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .screen.active {
+      opacity: 1;
+      visibility: visible;
+      transform: scale(1) translateY(0);
+      filter: blur(0);
+      z-index: 6;
+    }
+
+    #screen-1 {
+      padding-bottom: calc(env(safe-area-inset-bottom, 16px) + 24px);
+    }
+
+    .screen-inner {
+      position: relative;
+      width: 100%;
+      max-width: 960px;
+      min-width: 0;
+      margin: auto 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 3;
+    }
+
+    /* ==========================================================================
+       4. SHARED TYPOGRAPHY, SCRAPBOOK PAPER & LUMINOUS PURPLE BUTTONS
+       ========================================================================== */
+    .romantic-title {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: bold;
+      letter-spacing: 0.01em;
+    }
+
+    .meta-date {
+      font-family: var(--font-meta);
+      font-size: clamp(0.78rem, 2.8vw, 0.88rem);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      opacity: 0.95;
+    }
+
+    /* Primary Luminous Purple Button with Glossy Sheen */
+    .btn-primary {
+      position: relative;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 52px;
+      padding: 12px 24px;
+      border-radius: 999px;
+      border: 2px solid rgba(245, 208, 138, 0.78);
+      background: linear-gradient(135deg, #6d28d9 0%, #9333ea 52%, #c084fc 100%);
+      color: var(--white);
+      font-family: var(--font-ui);
+      font-size: clamp(0.95rem, 3.8vw, 1.06rem);
+      font-weight: bold;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(124, 58, 237, 0.5), 0 0 18px rgba(168, 85, 247, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      max-width: 100%;
+      text-align: center;
+    }
+
+    .btn-primary::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 65%;
+      height: 100%;
+      background: linear-gradient(105deg, transparent 0%, rgba(255, 255, 255, 0.38) 50%, transparent 100%);
+      animation: btnSheen 3.4s ease-in-out infinite;
+    }
+
+    @keyframes btnSheen {
+      0%, 55% { left: -120%; }
+      100% { left: 160%; }
+    }
+
+    .btn-primary:hover, .btn-primary:focus-visible {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px rgba(168, 85, 247, 0.65), 0 0 24px rgba(192, 132, 252, 0.5);
+      outline: 3px solid rgba(245, 208, 138, 0.45);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.96);
+    }
+
+    .btn-pulse {
+      animation: purpleAuraPulse 2.4s ease-in-out infinite;
+    }
+
+    @keyframes purpleAuraPulse {
+      0%, 100% { box-shadow: 0 8px 24px rgba(124, 58, 237, 0.5), 0 0 0 0 rgba(192, 132, 252, 0.55); }
+      50% { box-shadow: 0 10px 28px rgba(168, 85, 247, 0.65), 0 0 0 10px rgba(192, 132, 252, 0); }
+    }
+
+    /* Secondary Glassmorphism Button */
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 50px;
+      padding: 12px 20px;
+      border-radius: 999px;
+      border: 2px solid rgba(216, 180, 254, 0.55);
+      background: rgba(35, 11, 59, 0.72);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: var(--white);
+      font-family: var(--font-ui);
+      font-size: clamp(0.92rem, 3.6vw, 1rem);
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(14, 3, 28, 0.45);
+      transition: transform 0.2s ease, background 0.2s ease;
+      max-width: 100%;
+    }
+
+    .btn-secondary:hover, .btn-secondary:focus-visible {
+      background: rgba(109, 40, 217, 0.85);
+      transform: translateY(-2px);
+      outline: 3px solid rgba(216, 180, 254, 0.35);
+    }
+
+    .btn-secondary:active {
+      transform: scale(0.96);
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 18px;
+      width: 100%;
+      min-width: 0;
+    }
+
+    /* Lavender Torn-Paper Card */
+    .torn-paper {
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      background: linear-gradient(160deg, var(--paper-light) 0%, var(--paper-cream) 100%);
+      color: var(--ink-dark);
+      position: relative;
+      border-radius: 16px;
+      box-shadow: 0 18px 42px var(--paper-shadow), 0 0 28px rgba(168, 85, 247, 0.22), inset 0 0 28px rgba(124, 58, 237, 0.1);
+      border: 2px solid var(--paper-border);
+    }
+
+    /* Scalloped Lavender Lace Border */
+    .lace-border-top {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 28px;
+      pointer-events: none;
+      z-index: 6;
+      background-repeat: repeat-x;
+      background-size: 42px 28px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='36' viewBox='0 0 48 36'%3E%3Cpath d='M0,0 L48,0 L48,14 C48,26 36,34 24,34 C12,34 0,26 0,14 Z' fill='%23f6f0ff' opacity='0.94'/%3E%3Ccircle cx='24' cy='16' r='6' fill='%23230b3b'/%3E%3Ccircle cx='24' cy='16' r='2.5' fill='%23f6f0ff'/%3E%3Ccircle cx='12' cy='10' r='2' fill='%23230b3b'/%3E%3Ccircle cx='36' cy='10' r='2' fill='%23230b3b'/%3E%3C/svg%3E");
+    }
+
+    /* ==========================================================================
+       5. STICKY PAGE INDICATOR FOOTER (ZERO OVERFLOW)
+       ========================================================================== */
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      width: 100%;
+      max-width: 100vw;
+      z-index: 40;
+      background: rgba(20, 6, 34, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid rgba(192, 132, 252, 0.3);
+      padding: 8px 10px calc(8px + env(safe-area-inset-bottom, 6px));
+      box-shadow: 0 -6px 22px rgba(10, 2, 20, 0.55);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .bottom-nav.visible {
+      display: flex;
+    }
+
+    .nav-page-indicator {
+      font-family: var(--font-meta);
+      font-size: 0.78rem;
+      color: var(--accent-gold);
+      letter-spacing: 0.08em;
+    }
+
+    /* Discreet Top-Right Audio Toggle */
+    .top-right-tools {
+      position: fixed;
+      top: calc(10px + env(safe-area-inset-top, 0px));
+      right: 10px;
+      z-index: 45;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .customize-gear {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(216, 180, 254, 0.22);
+      background: rgba(20, 6, 34, 0.45);
+      color: rgba(246, 240, 255, 0.65);
+      font-size: 0.95rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .customize-gear:hover, .customize-gear:focus-visible {
+      background: rgba(124, 58, 237, 0.9);
+      color: var(--white);
+      outline: none;
+    }
+
+    /* ==========================================================================
+       6. SCREEN 1 — ROYAL PURPLE ENVELOPE LANDING
+       ========================================================================== */
+    .s1-card {
+      width: min(100%, 460px);
+      padding: 28px 18px 26px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .s1-title {
+      font-size: clamp(1.65rem, 6.2vw, 2.45rem);
+      color: var(--bg-royal);
+      line-height: 1.2;
+    }
+
+    .s1-hint {
+      font-size: clamp(0.9rem, 3.6vw, 1rem);
+      color: var(--ink-soft);
+      font-weight: bold;
+    }
+
+    .envelope-wrap {
+      position: relative;
+      width: min(100%, 300px);
+      height: 190px;
+      cursor: pointer;
+      perspective: 900px;
+      transition: transform 0.25s ease;
+    }
+
+    .envelope-wrap:hover {
+      transform: translateY(-3px);
+    }
+
+    .env-body {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(165deg, #5b21b6 0%, #3b0764 100%);
+      border-radius: 10px;
+      box-shadow: 0 14px 32px rgba(20, 6, 34, 0.55), 0 0 20px rgba(168, 85, 247, 0.28);
+      overflow: hidden;
+    }
+
+    .env-peek-paper {
+      position: absolute;
+      left: 10%;
+      right: 10%;
+      bottom: 12px;
+      height: 110px;
+      background: var(--paper-light);
+      border-radius: 6px;
+      z-index: 2;
+      transition: transform 0.65s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-serif);
+      font-style: italic;
+      color: var(--bg-royal);
+      font-size: 0.95rem;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+
+    .envelope-wrap.opening .env-peek-paper {
+      transform: translateY(-58px);
+    }
+
+    .env-left-fold {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      background: linear-gradient(120deg, #4c1d95 0%, #2e1065 100%);
+      clip-path: polygon(0 0, 52% 52%, 0 100%);
+    }
+
+    .env-right-fold {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      background: linear-gradient(240deg, #581c87 0%, #3b0764 100%);
+      clip-path: polygon(100% 0, 48% 52%, 100% 100%);
+    }
+
+    .env-bottom-fold {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      background: linear-gradient(0deg, #6d28d9 0%, #4c1d95 100%);
+      clip-path: polygon(0 100%, 50% 46%, 100% 100%);
+    }
+
+    .env-top-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 58%;
+      background: linear-gradient(180deg, #7c3aed 0%, #4c1d95 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top center;
+      transition: transform 0.65s ease;
+      z-index: 4;
+      filter: drop-shadow(0 5px 8px rgba(0, 0, 0, 0.35));
+    }
+
+    .envelope-wrap.opening .env-top-flap {
+      transform: rotateX(175deg);
+    }
+
+    .wax-seal-btn {
+      position: absolute;
+      top: 52%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 6;
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      border: 2px solid rgba(245, 208, 138, 0.78);
+      background: radial-gradient(circle at 35% 30%, #f5d08a 0%, #a855f7 52%, #4c1d95 100%);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5), 0 0 18px rgba(245, 208, 138, 0.45);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: sealPulse 2.2s ease-in-out infinite;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+
+    @keyframes sealPulse {
+      0%, 100% { box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5), 0 0 0 0 rgba(245, 208, 138, 0.55); }
+      50% { box-shadow: 0 6px 22px rgba(0, 0, 0, 0.55), 0 0 0 10px rgba(245, 208, 138, 0); }
+    }
+
+    .envelope-wrap.opening .wax-seal-btn {
+      transform: translate(-50%, -50%) scale(1.3);
+      opacity: 0;
+    }
+
+    .float-slow {
+      animation: floatGentle 4.8s ease-in-out infinite;
+    }
+
+    @keyframes floatGentle {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+
+    /* ==========================================================================
+       7. SCREEN 2 — FILMSTRIP INTRO ("This is for you")
+       ========================================================================== */
+    .s2-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 20px;
+      align-items: center;
+      width: 100%;
+      max-width: 880px;
+    }
+
+    .crumpled-panel {
+      width: 100%;
+      min-width: 0;
+      padding: 28px 18px;
+      text-align: center;
+      background:
+        linear-gradient(125deg, rgba(255,255,255,0.08) 0%, transparent 40%, rgba(0,0,0,0.22) 70%, rgba(255,255,255,0.05) 100%),
+        linear-gradient(35deg, rgba(46, 16, 101, 0.88) 0%, rgba(88, 28, 135, 0.85) 52%, rgba(35, 11, 59, 0.92) 100%);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      box-shadow: 0 18px 40px rgba(14, 3, 28, 0.55), 0 0 24px rgba(168, 85, 247, 0.25);
+      border-radius: 16px;
+      border: 1.5px solid rgba(216, 180, 254, 0.3);
+    }
+
+    .s2-heading {
+      font-size: clamp(1.85rem, 6.8vw, 3rem);
+      margin: 10px 0 8px;
+      color: var(--white);
+      text-shadow: 0 4px 18px rgba(168, 85, 247, 0.65);
+    }
+
+    .s2-sub {
+      font-size: clamp(0.95rem, 3.8vw, 1.08rem);
+      color: rgba(246, 240, 255, 0.92);
+      margin-bottom: 20px;
+    }
+
+    .filmstrip {
+      width: 100%;
+      min-width: 0;
+      background: linear-gradient(180deg, #2e1065 0%, #1e0842 100%);
+      border: 2px solid rgba(192, 132, 252, 0.45);
+      padding: 12px;
+      border-radius: 12px;
+      box-shadow: 0 14px 32px rgba(14, 3, 28, 0.6), 0 0 22px rgba(168, 85, 247, 0.28);
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .film-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: #140622;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1.5px solid rgba(216, 180, 254, 0.35);
+      transition: aspect-ratio 0.25s ease;
+    }
+
+    .slot-blur-bg {
+      position: absolute;
+      inset: -12%;
+      width: 124%;
+      height: 124%;
+      object-fit: cover;
+      filter: blur(12px) brightness(0.62) saturate(1.2);
+      opacity: 0.85;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .photo-slot {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    /* ==========================================================================
+       8. SCREEN 3 — MY GIFTS HUB ("These are for you") — STRICTLY NO OVERFLOW
+       ========================================================================== */
+    .s3-vine {
+      width: min(100%, 700px);
+      height: auto;
+      margin-bottom: -14px;
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    .s3-card {
+      width: min(100%, 760px);
+      padding: 26px 14px 24px;
+      text-align: center;
+    }
+
+    .s3-heading {
+      font-size: clamp(1.7rem, 6.2vw, 2.5rem);
+      color: var(--bg-royal);
+      margin-bottom: 4px;
+    }
+
+    .s3-hint {
+      font-size: clamp(0.9rem, 3.6vw, 1rem);
+      color: var(--ink-soft);
+      margin-bottom: 18px;
+      font-weight: bold;
+    }
+
+    /* Mobile-first: vertical stack of 100% width cards */
+    .gift-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 12px;
+      width: 100%;
+      max-width: 100%;
+    }
+
+    .gift-btn {
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      background: linear-gradient(135deg, #ffffff 0%, #f3e8ff 100%);
+      border: 2px solid rgba(124, 58, 237, 0.35);
+      border-radius: 16px;
+      padding: 14px 12px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      color: var(--bg-royal);
+      font-family: var(--font-ui);
+      text-align: left;
+      box-shadow: 0 8px 20px rgba(76, 29, 149, 0.16);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      min-height: 82px;
+    }
+
+    .gift-btn::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -130%;
+      width: 55%;
+      height: 100%;
+      background: linear-gradient(105deg, transparent 0%, rgba(192, 132, 252, 0.24) 50%, transparent 100%);
+      animation: btnSheen 4.2s ease-in-out infinite;
+    }
+
+    .gift-btn:hover, .gift-btn:focus-visible {
+      transform: translateY(-2px);
+      border-color: var(--accent-amethyst);
+      box-shadow: 0 10px 24px rgba(124, 58, 237, 0.28);
+      outline: none;
+    }
+
+    .gift-btn:active {
+      transform: scale(0.98);
+    }
+
+    .gift-btn-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+
+    .gift-btn svg {
+      width: 54px;
+      height: 54px;
+      flex-shrink: 0;
+    }
+
+    .gift-text {
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+
+    .gift-title {
+      font-size: clamp(1.05rem, 4vw, 1.2rem);
+      font-weight: bold;
+      color: var(--bg-royal);
+      display: block;
+      line-height: 1.2;
+    }
+
+    .gift-sub {
+      font-size: clamp(0.8rem, 3.2vw, 0.88rem);
+      color: var(--ink-soft);
+      display: block;
+      margin-top: 2px;
+    }
+
+    .tap-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #7c3aed, #a855f7);
+      color: var(--white);
+      font-size: clamp(0.76rem, 3vw, 0.84rem);
+      font-weight: bold;
+      white-space: nowrap;
+      flex-shrink: 0;
+      box-shadow: 0 4px 10px rgba(124, 58, 237, 0.35);
+    }
+
+    /* ==========================================================================
+       9. SCREEN 4 — MESSAGE PREVIEW & POSTAGE STAMPS
+       ========================================================================== */
+    .s4-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 22px;
+      align-items: center;
+      width: 100%;
+      max-width: 920px;
+    }
+
+    .s4-envelope-card {
+      position: relative;
+      width: min(100%, 340px);
+      margin: 0 auto;
+      padding-top: 18px;
+      cursor: pointer;
+    }
+
+    .s4-peek-letter {
+      position: relative;
+      z-index: 2;
+      width: 92%;
+      margin: 0 auto -50px;
+      background: var(--paper-light);
+      color: var(--ink-dark);
+      padding: 18px 16px 52px;
+      border-radius: 10px;
+      box-shadow: 0 10px 26px rgba(14, 3, 28, 0.4);
+      border: 1.5px solid var(--paper-border);
+    }
+
+    .s4-peek-text {
+      font-family: var(--font-serif);
+      font-size: 0.96rem;
+      line-height: 1.58;
+      color: var(--ink-dark);
+    }
+
+    .s4-env-pocket {
+      position: relative;
+      z-index: 3;
+      height: 130px;
+      background: linear-gradient(155deg, #6d28d9 0%, #3b0764 100%);
+      border-radius: 10px;
+      box-shadow: 0 14px 28px rgba(14, 3, 28, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      clip-path: polygon(0 0, 50% 32%, 100% 0, 100% 100%, 0 100%);
+    }
+
+    .s4-mini-seal {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      margin-top: 22px;
+      background: radial-gradient(circle at 35% 30%, #f5d08a 0%, #a855f7 55%, #4c1d95 100%);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+      border: 2px solid rgba(245, 208, 138, 0.65);
+    }
+
+    .stamps-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      width: 100%;
+      max-width: 420px;
+      margin: 0 auto;
+    }
+
+    .stamp-frame {
+      position: relative;
+      background: var(--paper-light);
+      padding: 7px;
+      border-radius: 8px;
+      box-shadow: 0 10px 22px rgba(14, 3, 28, 0.45);
+      border: 2px dashed rgba(124, 58, 237, 0.35);
+      transition: transform 0.3s ease;
+    }
+
+    .stamp-frame:nth-child(odd) { transform: rotate(-1.5deg); }
+    .stamp-frame:nth-child(even) { transform: rotate(1.5deg); }
+
+    .stamp-pin {
+      position: absolute;
+      top: -7px;
+      right: 10px;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #f5d08a, #7c3aed);
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.45);
+      z-index: 4;
+    }
+
+    .stamp-img-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      overflow: hidden;
+      background: #1e0842;
+      border-radius: 4px;
+      transition: aspect-ratio 0.25s ease;
+    }
+
+    /* ==========================================================================
+       10. SCREEN 5 — FULL BIRTHDAY LETTER
+       ========================================================================== */
+    .s5-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 660px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .s5-letter-card {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      max-height: 58dvh;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      background: linear-gradient(180deg, #faf5ff 0%, #ede3ff 100%);
+      color: var(--ink-dark);
+      padding: 24px 18px;
+      border-radius: 14px;
+      box-shadow: 0 20px 44px rgba(14, 3, 28, 0.6), 0 0 24px rgba(168, 85, 247, 0.25);
+      border-top: 6px solid var(--accent-orchid);
+    }
+
+    .s5-letter-text {
+      font-family: var(--font-serif);
+      font-size: clamp(0.98rem, 3.6vw, 1.06rem);
+      line-height: 1.75;
+      white-space: pre-line;
+      color: var(--ink-dark);
+    }
+
+    /* ==========================================================================
+       11. SCREEN 6 — TULIPS FOR YOU (INTERACTIVE PURPLE GARDEN)
+       ========================================================================== */
+    .s6-wrap {
+      width: 100%;
+      max-width: 920px;
+      text-align: center;
+      padding-top: 22px;
+    }
+
+    .s6-title {
+      font-size: clamp(1.9rem, 6.2vw, 2.8rem);
+      color: var(--white);
+      text-shadow: 0 4px 18px rgba(192, 132, 252, 0.65);
+      line-height: 1.1;
+    }
+
+    .s6-sub {
+      font-family: var(--font-serif);
+      font-size: clamp(0.95rem, 3.6vw, 1.05rem);
+      color: var(--paper-cream);
+      margin: 6px 0 16px;
+      display: inline-block;
+      border-top: 1px solid rgba(216, 180, 254, 0.45);
+      padding-top: 6px;
+      min-width: 160px;
+    }
+
+    .tulip-stage {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 14px;
+      align-items: center;
+      width: 100%;
+    }
+
+    .tulip-bouquet-box {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .tulip-svg {
+      width: min(100%, 220px);
+      height: auto;
+      filter: drop-shadow(0 8px 18px rgba(168, 85, 247, 0.45));
+      animation: tulipSway 4.2s ease-in-out infinite;
+      transform-origin: bottom center;
+      transition: filter 0.3s ease, transform 0.3s ease;
+    }
+
+    .tulip-svg.blooming {
+      filter: drop-shadow(0 0 26px rgba(245, 208, 138, 0.9)) drop-shadow(0 0 18px rgba(192, 132, 252, 0.95));
+    }
+
+    @keyframes tulipSway {
+      0%, 100% { transform: rotate(-2deg); }
+      50% { transform: rotate(2.5deg); }
+    }
+
+    .note-col {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      width: 100%;
+      min-width: 0;
+    }
+
+    .affirm-note {
+      width: 100%;
+      min-width: 0;
+      background: var(--paper-light);
+      color: var(--ink-dark);
+      padding: 13px 15px;
+      border-radius: 12px;
+      font-family: var(--font-ui);
+      font-size: clamp(0.88rem, 3.3vw, 0.95rem);
+      line-height: 1.42;
+      text-align: left;
+      cursor: pointer;
+      border: 2px solid rgba(168, 85, 247, 0.35);
+      box-shadow: 0 8px 18px rgba(14, 3, 28, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: 52px;
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .affirm-note:hover {
+      transform: translateY(-2px);
+    }
+
+    .affirm-note .note-heart {
+      font-size: 1.2rem;
+      color: #a855f7;
+      opacity: 0.35;
+      transition: opacity 0.25s, transform 0.25s, color 0.25s;
+      flex-shrink: 0;
+    }
+
+    .affirm-note.highlighted {
+      background: #fdf8ff;
+      border-color: var(--accent-gold);
+      box-shadow: 0 0 0 3px rgba(245, 208, 138, 0.55), 0 0 22px rgba(192, 132, 252, 0.55);
+    }
+
+    .affirm-note.highlighted .note-heart {
+      opacity: 1;
+      color: #c026d3;
+      transform: scale(1.28);
+    }
+
+    /* ==========================================================================
+       12. SCREEN 7 — MEMORIES COLLAGE & DECORATIVE SPINNING PURPLE VINYL
+       ========================================================================== */
+    .s7-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 20px;
+      align-items: center;
+      width: 100%;
+      max-width: 920px;
+      padding-bottom: 12px;
+    }
+
+    .s7-center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      width: 100%;
+      min-width: 0;
+    }
+
+    .polaroid-card {
+      position: relative;
+      width: min(100%, 240px);
+      background: var(--paper-light);
+      padding: 10px 10px 24px;
+      border-radius: 8px;
+      box-shadow: 0 14px 28px rgba(14, 3, 28, 0.55);
+      transition: width 0.25s ease;
+    }
+
+    .binder-clip {
+      position: absolute;
+      top: -15px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 32px;
+      height: 26px;
+      z-index: 4;
+    }
+
+    .polaroid-img {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      overflow: hidden;
+      background: #1e0842;
+      border-radius: 3px;
+      transition: aspect-ratio 0.25s ease;
+    }
+
+    .vinyl-area {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .vinyl-stage {
+      position: relative;
+      width: 162px;
+      height: 152px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .vinyl-decor {
+      position: relative;
+      width: 144px;
+      height: 144px;
+      border-radius: 50%;
+      box-shadow: 0 12px 26px rgba(14, 3, 28, 0.7), 0 0 22px rgba(192, 132, 252, 0.35);
+      overflow: hidden;
+    }
+
+    /* True Center-Axis Rotating CD Disc */
+    .vinyl-disc {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at center, transparent 0 18%, rgba(255, 255, 255, 0.28) 18.5% 24%, transparent 24.5%),
+        conic-gradient(
+          from 15deg,
+          #3b0764 0deg,
+          #a855f7 38deg,
+          #f5d08a 68deg,
+          #e9d5ff 95deg,
+          #581c87 135deg,
+          #c084fc 180deg,
+          #3b0764 218deg,
+          #d8b4fe 255deg,
+          #f5d08a 285deg,
+          #7c3aed 325deg,
+          #3b0764 360deg
+        );
+      transform-origin: center center;
+      will-change: transform;
+      animation: cdSpin 2.4s linear infinite;
+      animation-play-state: running;
+    }
+
+    .vinyl-disc svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Stationary Realistic CD Specular Light Reflection */
+    .vinyl-glare {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      pointer-events: none;
+      background: linear-gradient(
+        130deg,
+        rgba(255, 255, 255, 0.34) 0%,
+        rgba(255, 255, 255, 0.06) 34%,
+        transparent 52%,
+        rgba(245, 208, 138, 0.14) 78%,
+        rgba(255, 255, 255, 0.28) 100%
+      );
+      box-shadow: inset 0 0 0 2px rgba(246, 240, 255, 0.55);
+      z-index: 3;
+    }
+
+    @keyframes cdSpin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    /* Animated Tonearm */
+    .tonearm {
+      position: absolute;
+      top: 4px;
+      right: 2px;
+      width: 44px;
+      height: 92px;
+      transform-origin: 26px 14px;
+      transform: rotate(6deg);
+      animation: tonearmFloat 2.8s ease-in-out infinite alternate;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    @keyframes tonearmFloat {
+      0% { transform: rotate(5deg); }
+      100% { transform: rotate(8deg); }
+    }
+
+    /* Rising Music Notes Around the Spinning CD */
+    .cd-note {
+      position: absolute;
+      font-size: 0.95rem;
+      color: var(--accent-gold);
+      pointer-events: none;
+      opacity: 0;
+      z-index: 6;
+      text-shadow: 0 0 8px rgba(192, 132, 252, 0.85);
+      animation: cdNoteRise 2.8s ease-out infinite;
+    }
+
+    .cd-note.n1 { left: 2px; bottom: 26px; animation-delay: 0s; }
+    .cd-note.n2 { left: 16px; top: 8px; color: #e879f9; animation-delay: 0.95s; }
+    .cd-note.n3 { right: 6px; bottom: 18px; animation-delay: 1.85s; }
+
+    @keyframes cdNoteRise {
+      0% { transform: translate(0, 8px) scale(0.7) rotate(-8deg); opacity: 0; }
+      25% { opacity: 0.95; }
+      100% { transform: translate(-10px, -34px) scale(1.15) rotate(12deg); opacity: 0; }
+    }
+
+    /* Live Equalizer Bars */
+    .eq-bars {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 5px;
+      height: 26px;
+      opacity: 0.35;
+      transition: opacity 0.3s ease;
+    }
+
+    .eq-bars.active {
+      opacity: 1;
+    }
+
+    .eq-bar {
+      width: 5px;
+      height: 6px;
+      border-radius: 99px;
+      background: linear-gradient(180deg, #f5d08a, #c084fc);
+    }
+
+    .eq-bars.active .eq-bar {
+      animation: eqBounce 0.65s ease-in-out infinite alternate;
+    }
+
+    .eq-bars.active .eq-bar:nth-child(2) { animation-delay: 0.12s; }
+    .eq-bars.active .eq-bar:nth-child(3) { animation-delay: 0.24s; }
+    .eq-bars.active .eq-bar:nth-child(4) { animation-delay: 0.08s; }
+    .eq-bars.active .eq-bar:nth-child(5) { animation-delay: 0.2s; }
+
+    @keyframes eqBounce {
+      0% { height: 5px; }
+      100% { height: 22px; }
+    }
+
+    .s7-strips {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      width: 100%;
+      max-width: 350px;
+      margin: 0 auto;
+    }
+
+    .photo-strip-white {
+      background: var(--paper-light);
+      padding: 7px;
+      border-radius: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      box-shadow: 0 12px 24px rgba(14, 3, 28, 0.45);
+    }
+
+    .photo-strip-purple {
+      background: linear-gradient(180deg, #6d28d9, #4c1d95);
+      padding: 7px;
+      border: 2px solid var(--paper-light);
+      border-radius: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      box-shadow: 0 12px 24px rgba(14, 3, 28, 0.55);
+    }
+
+    .strip-slot {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: #1e0842;
+      border-radius: 4px;
+      transition: aspect-ratio 0.25s ease;
+    }
+
+    /* ==========================================================================
+       13. SCREEN 8 — SONG DEDICATED FOR HER (SPOTIFY SCREENSHOT + MESSAGE BLOCK)
+       ========================================================================== */
+    .s8-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 16px;
+      align-items: center;
+      width: 100%;
+      max-width: 920px;
+    }
+
+    .s8-media-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .s8-message-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .s8-heading {
+      font-size: clamp(1.5rem, 5.5vw, 2.2rem);
+      color: var(--white);
+      text-shadow: 0 4px 16px rgba(168, 85, 247, 0.65);
+      line-height: 1.2;
+    }
+
+    .spotify-frame {
+      width: fit-content;
+      max-width: min(92vw, 390px);
+      margin: 0 auto;
+      border-radius: 20px;
+      padding: 10px;
+      background: rgba(46, 16, 101, 0.62);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 2px solid rgba(216, 180, 254, 0.45);
+      box-shadow: 0 20px 44px rgba(14, 3, 28, 0.68), 0 0 28px rgba(168, 85, 247, 0.35);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .spotify-img {
+      width: auto;
+      height: auto;
+      max-width: 100%;
+      max-height: 44dvh;
+      object-fit: contain;
+      display: block;
+      border-radius: 13px;
+      background: #140622;
+    }
+
+    .s8-caption {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(0.96rem, 3.6vw, 1.08rem);
+      color: var(--accent-gold);
+      text-shadow: 0 2px 10px rgba(14, 3, 28, 0.7);
+      line-height: 1.35;
+    }
+
+    .s8-dedication-card {
+      width: 100%;
+      padding: 18px 18px;
+      text-align: left;
+      max-height: 42dvh;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      border-top: 5px solid var(--accent-orchid);
+    }
+
+    .s8-dedication-label {
+      font-family: var(--font-meta);
+      font-size: 0.74rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-amethyst);
+      font-weight: bold;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .s8-dedication-text {
+      font-family: var(--font-serif);
+      font-size: clamp(0.95rem, 3.5vw, 1.03rem);
+      line-height: 1.65;
+      color: var(--ink-dark);
+      white-space: pre-line;
+    }
+
+    /* ==========================================================================
+       14. SCREEN 9 — GRAND FINALE ("I love you, Love!")
+       ========================================================================== */
+    .s9-frame {
+      position: relative;
+      width: 100%;
+      max-width: 780px;
+      min-height: 420px;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 22px 50px rgba(14, 3, 28, 0.7), 0 0 32px rgba(168, 85, 247, 0.35);
+      border: 1.5px solid rgba(216, 180, 254, 0.35);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 28px 18px;
+      text-align: center;
+    }
+
+    .s9-bg-photo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 25%;
+      filter: hue-rotate(-10deg) saturate(1.15) brightness(0.45);
+      z-index: 1;
+    }
+
+    .s9-vignette {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      background: radial-gradient(circle at center, rgba(124, 58, 237, 0.22) 0%, rgba(20, 6, 34, 0.9) 100%);
+    }
+
+    .s9-content {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .s9-heading {
+      font-size: clamp(1.95rem, 7vw, 3.2rem);
+      color: var(--white);
+      text-shadow: 0 0 22px rgba(192, 132, 252, 0.85), 0 4px 16px rgba(0, 0, 0, 0.6);
+      animation: titleGlow 2.8s ease-in-out infinite alternate;
+    }
+
+    @keyframes titleGlow {
+      0% { text-shadow: 0 0 14px rgba(192, 132, 252, 0.65), 0 4px 16px rgba(0, 0, 0, 0.6); }
+      100% { text-shadow: 0 0 28px rgba(245, 208, 138, 0.85), 0 0 18px rgba(168, 85, 247, 0.9); }
+    }
+
+    .s9-sub {
+      font-family: var(--font-ui);
+      font-size: clamp(0.98rem, 3.8vw, 1.1rem);
+      color: var(--paper-cream);
+      margin-top: 8px;
+    }
+
+    /* ==========================================================================
+       15. FLOATING BURST & HEARTS LAYER
+       ========================================================================== */
+    .fx-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 60;
+      overflow: hidden;
+    }
+
+    .burst-particle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 65;
+      font-size: 16px;
+      animation: burstFly 0.85s ease-out forwards;
+    }
+
+    @keyframes burstFly {
+      0% { transform: translate(-50%, -50%) scale(0.5); opacity: 1; }
+      100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.25) rotate(var(--rot)); opacity: 0; }
+    }
+
+    .floating-heart {
+      position: absolute;
+      bottom: -36px;
+      animation: floatUp 3.6s ease-out forwards;
+      text-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(0.75) rotate(0deg); opacity: 0; }
+      15% { opacity: 0.95; }
+      100% { transform: translateY(-105dvh) scale(1.25) rotate(24deg); opacity: 0; }
+    }
+
+    /* ==========================================================================
+       16. CUSTOMIZE SLIDE-OVER DRAWER
+       ========================================================================== */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 2, 20, 0.7);
+      z-index: 70;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+
+    .drawer-backdrop.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .customize-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: min(100vw, 420px);
+      height: 100dvh;
+      z-index: 75;
+      background: #1c0830;
+      border-left: 1px solid rgba(216, 180, 254, 0.25);
+      box-shadow: -14px 0 40px rgba(0, 0, 0, 0.65);
+      transform: translateX(100%);
+      transition: transform 0.35s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .customize-drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-header {
+      padding: 16px 18px;
+      border-bottom: 1px solid rgba(216, 180, 254, 0.18);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .drawer-header h2 {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      color: var(--paper-light);
+    }
+
+    .drawer-close {
+      background: rgba(255, 255, 255, 0.14);
+      border: none;
+      color: var(--white);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1.3rem;
+    }
+
+    .drawer-body {
+      padding: 18px 16px calc(36px + env(safe-area-inset-bottom, 16px));
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-group label {
+      font-family: var(--font-ui);
+      font-size: 0.9rem;
+      color: var(--accent-gold);
+      font-weight: bold;
+    }
+
+    .field-group input[type="text"],
+    .field-group textarea {
+      width: 100%;
+      background: rgba(246, 240, 255, 0.1);
+      border: 1.5px solid rgba(216, 180, 254, 0.32);
+      border-radius: 10px;
+      padding: 11px;
+      color: var(--white);
+      font-family: var(--font-ui);
+      font-size: 1rem;
+    }
+
+    .field-group textarea {
+      min-height: 120px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    .field-group input[type="file"] {
+      font-size: 0.84rem;
+      color: var(--paper-cream);
+      max-width: 100%;
+    }
+
+    .photo-upload-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(246, 240, 255, 0.06);
+      padding: 8px;
+      border-radius: 10px;
+      border: 1px solid rgba(216, 180, 254, 0.18);
+    }
+
+    .drawer-thumb {
+      width: 44px;
+      height: 44px;
+      border-radius: 6px;
+      object-fit: cover;
+      background: #140622;
+      border: 1.5px solid rgba(245, 208, 138, 0.55);
+      flex-shrink: 0;
+    }
+
+    .photo-upload-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .drawer-section-title {
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      color: var(--paper-light);
+      border-bottom: 1px solid rgba(216, 180, 254, 0.2);
+      padding-bottom: 4px;
+      margin-top: 6px;
+    }
+
+    /* Toast Notification */
+    .toast-msg {
+      position: fixed;
+      top: calc(14px + env(safe-area-inset-top, 0px));
+      left: 50%;
+      transform: translateX(-50%) translateY(-16px);
+      z-index: 90;
+      background: rgba(20, 6, 34, 0.95);
+      color: var(--paper-light);
+      border: 1.5px solid var(--accent-gold);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-family: var(--font-ui);
+      font-size: 0.88rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s, transform 0.25s;
+      max-width: 90vw;
+      text-align: center;
+    }
+
+    .toast-msg.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ==========================================================================
+       17. RESPONSIVE MEDIA QUERIES (TABLET & DESKTOP)
+       ========================================================================== */
+    @media (min-width: 641px) {
+      .gift-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .gift-btn {
+        flex-direction: column;
+        text-align: center;
+        justify-content: center;
+        padding: 20px 12px;
+      }
+
+      .gift-btn-left {
+        flex-direction: column;
+      }
+
+      .gift-btn svg {
+        width: 66px;
+        height: 66px;
+      }
+    }
+
+    @media (min-width: 768px) {
+      .s2-layout {
+        grid-template-columns: clamp(165px, 21dvh, 215px) minmax(0, 1fr);
+        gap: 32px;
+      }
+
+      .filmstrip {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 8px;
+        padding: 10px;
+        transform: rotate(-3deg);
+      }
+
+      .film-frame {
+        aspect-ratio: auto;
+        height: clamp(80px, 15.5dvh, 128px);
+      }
+
+      .s4-layout {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+        gap: 32px;
+      }
+
+      .stamps-grid {
+        max-width: min(400px, 50dvh);
+      }
+
+      .s5-letter-card {
+        max-height: 62dvh;
+      }
+
+      .s6-wrap {
+        padding-top: 14px;
+      }
+
+      .s6-sub {
+        margin: 4px 0 12px;
+      }
+
+      .tulip-stage {
+        grid-template-columns: minmax(0, 1fr) clamp(175px, 26dvh, 230px) minmax(0, 1fr);
+        gap: 16px;
+      }
+
+      .s7-grid {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 24px;
+        padding-bottom: 0;
+      }
+
+      .s7-center {
+        gap: 10px;
+      }
+
+      .polaroid-card {
+        width: clamp(145px, 23dvh, 210px);
+        padding: 8px 8px 18px;
+      }
+
+      .vinyl-stage {
+        width: clamp(128px, 20dvh, 158px);
+        height: clamp(120px, 19dvh, 150px);
+      }
+
+      .vinyl-decor {
+        width: clamp(114px, 18dvh, 142px);
+        height: clamp(114px, 18dvh, 142px);
+      }
+
+      .tonearm {
+        width: 28%;
+        height: 60%;
+      }
+
+      .s7-strips {
+        max-width: clamp(235px, 40dvh, 320px);
+      }
+
+      .s8-layout {
+        grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+        gap: 28px;
+        align-items: center;
+      }
+
+      .s8-message-col {
+        align-items: flex-start;
+        text-align: left;
+      }
+
+      .s8-message-col .btn-row {
+        justify-content: flex-start;
+        margin-top: 4px;
+      }
+
+      .spotify-frame {
+        max-width: min(42vw, clamp(230px, 42dvh, 340px));
+      }
+
+      .spotify-img {
+        max-height: 44dvh;
+      }
+
+      .s8-dedication-card {
+        max-height: 44dvh;
+        padding: 20px 22px;
+      }
+
+      .s9-frame {
+        height: min(74dvh, 520px);
+        min-height: 360px;
+      }
+
+      .btn-row {
+        margin-top: 14px;
+      }
+    }
+
+    /* Non-scrollable viewport-fit layout on desktop/laptop screens */
+    @media (min-width: 768px) and (min-height: 540px) {
+      .screen {
+        overflow-y: hidden;
+        justify-content: center;
+        padding: 14px 24px calc(var(--nav-height) + 14px);
+      }
+
+      #screen-1 {
+        padding-bottom: 14px;
+      }
+
+      .screen-inner {
+        max-height: 100%;
+      }
+    }
+
+    /* ===== PHOTO FIT + LARGER LAYOUT OVERRIDES ===== */
+    .slot-blur-bg { display: none !important; }
+    .photo-slot:not(.s9-bg-photo) { object-fit: cover; object-position: center; }
+    .film-frame, .stamp-img-wrap, .strip-slot, .polaroid-img { background: transparent; }
+    .stamps-grid { align-items: stretch; }
+    /* Equal-size postage stamps */
+    .stamp-img-wrap { aspect-ratio: 3 / 4 !important; }
+    .stamp-img-wrap .photo-slot { position: absolute; inset: 0; width: 100%; height: 100%; object-position: center 30%; }
+    /* Equal-length photo strips: same strip height, equal slots */
+    .s7-strips { align-items: stretch; height: min(150vw, 620px); }
+    .photo-strip-white, .photo-strip-purple { height: 100%; }
+    .strip-slot { flex: 1 1 0; min-height: 0; aspect-ratio: auto !important; }
+    .strip-slot .photo-slot { position: absolute; inset: 0; width: 100%; height: 100%; object-position: center 30%; }
+    .polaroid-card { width: min(100%, 300px); }
+    .stamps-grid { max-width: 480px; }
+    .s7-strips { max-width: 440px; }
+    .tulip-svg { width: min(100%, 280px); }
+    .s1-card { width: min(100%, 540px); }
+    .envelope-wrap { width: min(100%, 380px); height: 230px; }
+    .s3-card { width: min(100%, 900px); }
+    @media (min-width: 768px) {
+      .s2-layout { grid-template-columns: clamp(260px, 54dvh, 440px) minmax(0, 1fr); max-width: 1080px; }
+      .filmstrip { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+      .film-frame { height: auto; aspect-ratio: 3 / 4; }
+      .crumpled-panel { padding: 56px 36px; }
+      .s2-heading { font-size: clamp(2.4rem, 5vw, 3.8rem); }
+      .s2-sub { font-size: 1.2rem; }
+      .s4-peek-text { font-size: 1.08rem; }
+      .s4-env-pocket { height: 160px; }
+      .stamps-grid { max-width: min(520px, 54dvh); }
+      .s4-envelope-card { width: min(100%, 420px); }
+      .polaroid-card { width: clamp(170px, 30dvh, 270px); }
+      .s7-strips { max-width: clamp(280px, 46dvh, 400px); height: clamp(340px, 72dvh, 620px); }
+      .vinyl-stage { width: clamp(150px, 24dvh, 200px); height: clamp(140px, 22dvh, 190px); }
+      .vinyl-decor { width: clamp(132px, 21dvh, 180px); height: clamp(132px, 21dvh, 180px); }
+      .tulip-stage { grid-template-columns: minmax(0, 1fr) clamp(200px, 34dvh, 300px) minmax(0, 1fr); }
+      .s6-wrap, .s7-grid, .s8-layout { max-width: 1040px; }
+      .spotify-frame { max-width: min(44vw, clamp(260px, 50dvh, 400px)); }
+      .spotify-img, .s8-dedication-card { max-height: 54dvh; }
+      .s5-wrap { max-width: 760px; }
+      .s5-letter-card { max-height: 70dvh; padding: 30px 32px; }
+      .s9-frame { max-width: 960px; height: min(82dvh, 640px); }
+    }
+  </style>
+</head>
+<body>
+  <div class="stage" id="stage">
+    <!-- Animated Aurora Background -->
+    <div class="aurora-layer" aria-hidden="true"></div>
+
+    <!-- 60fps Ambient Canvas (Petals, Stardust, Bokeh, Hearts) -->
+    <canvas id="ambientCanvas" aria-hidden="true" width="1920" height="912"></canvas>
+
+    <!-- Page Transition Shimmer Sweep -->
+    <div class="shimmer-sweep active" id="shimmerSweep" aria-hidden="true"></div>
+
+    <!-- Toast Notification -->
+    <div class="toast-msg" id="toastMsg" role="status" aria-live="polite"></div>
+
+    <!-- Floating Hearts & Magic Burst Layer -->
+    <div class="fx-layer" id="fxLayer" aria-hidden="true"></div>
+
+    <!-- Discreet Top-Right Audio Toggle -->
+    <div class="top-right-tools">
+      <button class="customize-gear" id="audioToggleBtn" type="button" aria-label="Mute or unmute background music" title="Mute / Unmute Music">🔊</button>
+    </div>
+
+    <!-- ========================================================================
+         SCREEN 1: ROYAL PURPLE ENVELOPE LANDING
+         ======================================================================== -->
+    <section class="screen active" id="screen-1" data-screen="1">
+      <div class="screen-inner">
+        <div class="torn-paper s1-card">
+          <h1 class="romantic-title s1-title">Happy Birthday, <span class="recipient-name">Bub</span>!</h1>
+          <p class="s1-hint">Tap the golden seal or button below</p>
+
+          <div class="envelope-wrap float-slow" id="landingEnvelope" role="button" tabindex="0" aria-label="Tap to open envelope">
+            <div class="env-body">
+              <div class="env-peek-paper">For You ✨</div>
+              <div class="env-left-fold"></div>
+              <div class="env-right-fold"></div>
+              <div class="env-bottom-fold"></div>
+            </div>
+            <div class="env-top-flap"></div>
+            <button class="wax-seal-btn" id="waxSealBtn" type="button" aria-label="Tap wax seal to open">
+              <svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true">
+                <circle cx="18" cy="18" r="14" fill="none" stroke="#fff7e6" stroke-width="1.3" opacity="0.8"></circle>
+                <path d="M18 25 C18 25 10 19.5 10 14.5 C10 12 12 10.5 14.2 10.5 C16 10.5 17.3 11.6 18 13 C18.7 11.6 20 10.5 21.8 10.5 C24 10.5 26 12 26 14.5 C26 19.5 18 25 18 25 Z" fill="#fff7e6"></path>
+              </svg>
+            </button>
+          </div>
+
+          <button class="btn-primary btn-pulse" id="openEnvelopeBtn" type="button">
+            Tap to Open Envelope
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         SCREEN 2: FILMSTRIP INTRO ("This is for you") — 4 UNIQUE FRAMES (0-3)
+         ======================================================================== -->
+    <section class="screen" id="screen-2" data-screen="2">
+      <div class="screen-inner">
+        <div class="s2-layout">
+          <div class="filmstrip float-slow">
+            <div class="film-frame"><img class="photo-slot" data-photo="0" alt="Page 2 Film Frame 1" src="assets/photo-01.jpg"></div>
+            <div class="film-frame"><img class="photo-slot" data-photo="1" alt="Page 2 Film Frame 2" src="assets/photo-02.jpg"></div>
+            <div class="film-frame"><img class="photo-slot" data-photo="2" alt="Page 2 Film Frame 3" src="assets/photo-03.jpg"></div>
+            <div class="film-frame"><img class="photo-slot" data-photo="3" alt="Page 2 Film Frame 4" src="assets/photo-04.jpg"></div>
+          </div>
+
+          <div class="crumpled-panel">
+            <div class="meta-date" id="s2DateDisplay">12/09/26</div>
+            <h2 class="romantic-title s2-heading">This is for you</h2>
+            <p class="s2-sub">I hope this little gift will make you happy</p>
+            <button class="btn-primary btn-pulse" type="button" data-goto="3">
+              Open My Gift →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         SCREEN 3: MY GIFTS HUB ("These are for you")
+         ======================================================================== -->
+    <section class="screen" id="screen-3" data-screen="3">
+      <div class="screen-inner">
+        <svg class="s3-vine" viewBox="0 0 700 44" aria-hidden="true">
+          <path d="M20,30 Q180,4 350,26 T680,22" fill="none" stroke="#c084fc" stroke-width="2.5" opacity="0.8"></path>
+          <circle cx="110" cy="18" r="6" fill="#e879f9"></circle>
+          <circle cx="240" cy="16" r="5" fill="#f5d08a"></circle>
+          <circle cx="350" cy="24" r="6" fill="#a855f7"></circle>
+          <circle cx="470" cy="18" r="5" fill="#f5d08a"></circle>
+          <circle cx="590" cy="20" r="6" fill="#e879f9"></circle>
+        </svg>
+
+        <div class="torn-paper s3-card">
+          <h2 class="romantic-title s3-heading">These are for you</h2>
+          <p class="s3-hint">Tap any gift below to open it</p>
+
+          <div class="gift-grid">
+            <button class="gift-btn" type="button" data-goto="4">
+              <div class="gift-btn-left">
+                <svg viewBox="0 0 120 100" aria-hidden="true">
+                  <rect x="12" y="20" width="96" height="62" rx="8" fill="#ede3ff" stroke="#7c3aed" stroke-width="3"></rect>
+                  <path d="M12,24 L60,56 L108,24" fill="none" stroke="#7c3aed" stroke-width="3"></path>
+                  <circle cx="60" cy="55" r="11" fill="#a855f7" stroke="#f5d08a" stroke-width="2"></circle>
+                </svg>
+                <div class="gift-text">
+                  <span class="gift-title">Message</span>
+                  <span class="gift-sub">Read my birthday letter</span>
+                </div>
+              </div>
+              <span class="tap-badge">Open →</span>
+            </button>
+
+            <button class="gift-btn" type="button" data-goto="6">
+              <div class="gift-btn-left">
+                <svg viewBox="0 0 120 110" aria-hidden="true">
+                  <path d="M44,58 L56,96 M76,58 L64,96 M60,52 L60,98" stroke="#5b21b6" stroke-width="4" stroke-linecap="round"></path>
+                  <circle cx="44" cy="36" r="14" fill="#9333ea"></circle>
+                  <circle cx="76" cy="36" r="14" fill="#7c3aed"></circle>
+                  <circle cx="60" cy="26" r="15" fill="#c084fc"></circle>
+                  <circle cx="52" cy="48" r="13" fill="#6d28d9"></circle>
+                  <circle cx="68" cy="48" r="13" fill="#a855f7"></circle>
+                </svg>
+                <div class="gift-text">
+                  <span class="gift-title">Flower</span>
+                  <span class="gift-sub">Purple tulips &amp; notes</span>
+                </div>
+              </div>
+              <span class="tap-badge">Open →</span>
+            </button>
+
+            <button class="gift-btn" type="button" data-goto="7">
+              <div class="gift-btn-left">
+                <svg viewBox="0 0 120 100" aria-hidden="true">
+                  <rect x="14" y="26" width="92" height="58" rx="10" fill="#4c1d95" stroke="#c084fc" stroke-width="3"></rect>
+                  <rect x="14" y="26" width="92" height="16" rx="5" fill="#ede3ff"></rect>
+                  <circle cx="62" cy="57" r="19" fill="#1e0842" stroke="#f5d08a" stroke-width="3.5"></circle>
+                  <circle cx="62" cy="57" r="8" fill="#a855f7"></circle>
+                </svg>
+                <div class="gift-text">
+                  <span class="gift-title">Memories</span>
+                  <span class="gift-sub">Photos &amp; a song for you</span>
+                </div>
+              </div>
+              <span class="tap-badge">Open →</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         SCREEN 4: MESSAGE PREVIEW & POSTAGE STAMPS — 4 UNIQUE FRAMES (4-7)
+         ======================================================================== -->
+    <section class="screen" id="screen-4" data-screen="4">
+      <div class="screen-inner">
+        <div class="s4-layout">
+          <div style="text-align:center; width:100%; min-width:0;">
+            <div class="s4-envelope-card float-slow" id="openLetterCard" role="button" tabindex="0" aria-label="Tap to read full letter">
+              <div class="s4-peek-letter">
+                <p class="s4-peek-text" id="s4PreviewText">Happy 20th Birthday, Bub! Happy birthday, Michelle, my B! If you are reading this right now while we are sitting together here at Santi Cafe...</p>
+              </div>
+              <div class="s4-env-pocket">
+                <div class="s4-mini-seal"></div>
+              </div>
+            </div>
+
+            <div class="btn-row">
+              <button class="btn-primary btn-pulse" type="button" data-goto="5">
+                Read Full Letter →
+              </button>
+            </div>
+          </div>
+
+          <div class="stamps-grid">
+            <div class="stamp-frame">
+              <span class="stamp-pin"></span>
+              <div class="stamp-img-wrap"><img class="photo-slot" data-photo="4" alt="Page 4 Stamp 1" src="assets/photo-05.jpg"></div>
+            </div>
+            <div class="stamp-frame">
+              <span class="stamp-pin"></span>
+              <div class="stamp-img-wrap"><img class="photo-slot" data-photo="5" alt="Page 4 Stamp 2" src="assets/photo-06.jpg"></div>
+            </div>
+            <div class="stamp-frame">
+              <span class="stamp-pin"></span>
+              <div class="stamp-img-wrap"><img class="photo-slot" data-photo="6" alt="Page 4 Stamp 3" src="assets/photo-07.jpg"></div>
+            </div>
+            <div class="stamp-frame">
+              <span class="stamp-pin"></span>
+              <div class="stamp-img-wrap"><img class="photo-slot" data-photo="7" alt="Page 4 Stamp 4" src="assets/photo-08.jpg"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         SCREEN 5: FULL BIRTHDAY LETTER
+         ======================================================================== -->
+    <section class="screen" id="screen-5" data-screen="5">
+      <div class="screen-inner">
+        <div class="s5-wrap">
+          <div class="s5-letter-card">
+            <p class="s5-letter-text" id="fullLetterDisplay">Happy 20th Birthday, Bub! Happy birthday, Michelle, my B!
+
+If you are reading this right now while we are sitting together here at Santi Cafe, with this song playing softly on your screen, take a deep breath for me first, B. I want you to really feel every single word I wrote here, because even a thousand pages wouldn't be enough to fully explain how much I love you and how much you mean to my life. I made this little gift for you because I want you to remember this exact day—December 9, 2026, the day you turned 20—for the rest of your life. And whenever you hear this song playing right now, no matter how many years pass by, I hope it instantly reminds you of me, of us, and of this exact night we shared together.
+
+You know what, Bub? Up until now, I still catch myself smiling alone whenever I look back on how we started. It feels like it was just yesterday when I first saw you on Facebook. The very first time I saw your profile, I literally stopped in my tracks. You were so breathtakingly beautiful, B—the kind of beauty that makes someone like me wonder if I even stood a slightest chance with you. Honestly, back then, I truly thought I had zero chance. Something inside me still pushed me to try anyway. So I resorted to being playfully persistent—poking you on Facebook over and over again, practically refusing to stop. And the moment you poked me back every single time I poked you, you have no idea how fast my heart was racing. Right there and then, a tiny spark of hope lit up inside me that maybe, just maybe, I actually had a chance with you.
+
+Facebook wasn't enough for me, Bub. I saw your Instagram link embedded on your Facebook profile, so I went to check you out there too. I stalked your profile countless times before I finally gathered the courage to follow you. I practically memorized your posts before I even got to talk to you properly. Every single day, I waited for your notes and your stories—which you uploaded all the time—and without fail, I liked every single one of them. Because even when I was only admiring you from behind a screen, I kept telling myself that you were the most precious human being on earth.
+
+Then came that one late midnight that I will never forget for as long as I live. I saw your note saying you were craving "Fried Noodles"—which, by pure coincidence, happens to be my favorite too. Right away, I thought to myself, "This is my chance to finally meet her in person." Even though it was already deep into the night, I replied to your note about the fried noodles and simply told you, "sige." The second I sent that message, I did everything I possibly could just to find an open place selling fried noodles for you. I searched everywhere, refusing to give up, until I finally found one spot still open at midnight—KA FOODIES. Isn't it crazy how destiny works, B? The very place where I bought the first food I ever gave you eventually became the place where I work today as a delivery rider.
+
+Once I got the fried noodles, I asked you what drink you wanted, and you told me "lychee." Even though that was literally the very last of my money that night, Bub, I didn't hesitate for a second. I ordered it anyway. I didn't care if my pockets were completely empty afterward, because there was only one goal in my mind that night—to see you. And when I finally arrived at your house to hand you the food, and you stepped outside in your sleeping outfit... grabe, B, I was completely mesmerized. You didn't have any makeup or fancy clothes on, just your simple pantulog, yet in my eyes you were the prettiest girl I had ever laid eyes on in my entire life. The very first second I saw you in person, I got attached instantly. I never imagined that a simple midnight delivery of fried noodles and lychee would become the biggest turning point of my life. You changed everything, Bub. You saved me from being alone, and you brought real color and meaning back into my world.
+
+After that night, I couldn't hold myself back anymore—I immediately asked you out on a cafe date. I still laugh every time I remember what I was riding back then: an old, beaten-up manual motorcycle—manual na motor na sira-sira na, hahahaha! Looking back, it could have been embarrassing, yet do you know what made me fall even harder for you? You didn't refuse, B. You didn't complain, you didn't feel ashamed to be seen with me, and you came with me wholeheartedly. We went to TIMPLA—which instantly became our favorite cafe. I was so shy around you at first, barely knowing where to look, yet as we started talking about life, our pasts, and everything we had been through, it felt like I had known you forever. That night will always remain one of the happiest nights of my life.
+
+And our story didn't stop there, Bub. I asked you out again right after that, and that's when you introduced me to Dadi J. We ordered a sisig rice bowl, and to this day, it is still the best food I have ever tasted—not just because it was delicious, but because you were the one who recommended it and you were sitting right across from me. Then we went to Tawiran. Whenever I hear the name of that place or pass by it, it always reminds me of us, B. We just sat there looking up at the stars, feeling the coolest, gentlest wind, having the deepest conversations about our lives, our dreams, and everything about us. That was the exact moment I truly got to know your soul, Bub, and felt a spark I had never felt with anyone else.
+
+From those days onward, we went out practically every single day. We attended Simbang Gabi together and ate together right after every mass. We even spent Christmas together with your family—drinking and celebrating at your house, where I met your Ate and Kuya, who stood as your mother and father ever since your Mama and Papa passed away when you were still a child. Those days were pure happiness, B. Every single day I spent with you only made me more certain that you were the woman I wanted to spend the rest of my life with. So when we finally became official on January 7, 2026, I felt like the luckiest man alive. That was truly the best day of my life, Bub.
+
+I won't pretend that everything over these past months has been easy or smooth sailing. We've had plenty of arguments, moments of jealousy, misunderstandings, and nights when both of us got angry or exhausted. Still, I hope you always see, B, that no matter how heavy our arguments get, we always choose to fix things right away. I hate the thought of an argument lasting even a single day. I can never bear letting you go to sleep mad at me, crying, or carrying a heavy heart. I always try my hardest to be better, to do everything right, and to be as close to perfect as I can for you—not out of obligation, but because you deserve every ounce of effort in this world, and I want you to hold onto every single part of who I am.
+
+I also know how painful the recent chapters have been for us, Bub. Even though it hurt when things led to an argument and we ended up separating from your Ate and Kuya, and even though life has tested us heavily when it comes to finances, I am endlessly grateful that we are still holding each other's hands through it all. I am so happy that we are now happily living together on my side, and my heart is so full seeing how my family truly respects and accepts you as their own. And B, I want you to know how deeply proud I am of you every single day. I see how hard you work at your call center job in Ortigas while I keep hustling on the road as a delivery rider at KA FOODIES. Both of us are fighting honestly and working hard for ourselves and for the future we are building together. It isn't easy, yet the moment I see your smile when we come home to each other, every bit of my exhaustion disappears.
+
+Bub, I know how deep the pain in your heart runs from everything you've lost since childhood. Your Mama and Papa left you far too early, and now even your Ate and Kuya have walked away from your side. There might be quiet nights when you feel like you're alone in this world. Listen to me closely right now, B: you will never be alone again. I am here. I am your partner, your safe place, your home, and the one who will always defend and take care of you on every day you feel weak or tired. No matter who leaves or turns their back on you, I promise you with everything I have that I will stay right beside you—through the hardships, through the comfort, through every tear, and through every victory.
+
+And this is my biggest promise to you on your 20th birthday, Bub: I will do everything in my power to give you the best life you truly deserve. I am willing to sacrifice everything, work twice as hard, and endure any exhaustion just to make things right for you. I have never forgotten your dream, B. I know you only got to experience one month of your first year in college as an Accountancy student before financial struggles forced you to stop, and I know how badly you want to finish your degree. Your dream is not over, Michelle. I will find a way, and I will do whatever it takes to send you back to school so you can finish your studies and become the accountant you've always dreamed of becoming. Someday, B, we will look back and laugh at everything we are struggling through today. We are going to be successful together—pangako 'yan.
+
+For now, while we are still walking the road toward all of our dreams, let's just keep loving each other wholeheartedly every single day. Hold tight to me, Bub, and together we will overcome every single obstacle placed in front of us. I love you so much—not only when you are smiling or when everything is easy, but I love every single version of you: the playful you, the moody you, the exhausted you, the crying you, the you in your sleeping outfit, and the brave, resilient Michelle who fights through life every single day. Every single part of you, I love endlessly.
+
+Happy 20th Birthday again, Bub! I hope I made you truly happy today, and I hope you carry this night at Santi Cafe in your heart for the rest of your life. Always proud of you, B. Always choosing you, and always here with you—today, tomorrow, and forever.
+
+Mahal na mahal kita,
+Kalix</p>
+          </div>
+
+          <div class="btn-row">
+            <button class="btn-primary btn-pulse" type="button" data-goto="6">
+              Go to Flowers →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         SCREEN 6: TULIPS FOR YOU (INTERACTIVE PURPLE GARDEN)
+         ======================================================================== -->
+    <section class="screen" id="screen-6" data-screen="6">
+      <div class="lace-border-top" aria-hidden="true"></div>
+      <div class="screen-inner">
+        <div class="s6-wrap">
+          <h2 class="romantic-title s6-title">Tulips</h2>
+          <div class="s6-sub">For you — tap each note or flower</div>
+
+          <div class="tulip-stage">
+            <div class="note-col">
+              <button class="affirm-note" type="button" data-note="0">
+                <span class="tulip-note-text">I see how hard you hustle at your call center job in Ortigas, Bub, and I admire your strength every single day.</span>
+                <span class="note-heart">♥</span>
+              </button>
+              <button class="affirm-note" type="button" data-note="1">
+                <span class="tulip-note-text">Even though life took so much from you early on, B, you will never face this world alone again—I’m right beside you.</span>
+                <span class="note-heart">♥</span>
+              </button>
+              <button class="affirm-note" type="button" data-note="2">
+                <span class="tulip-note-text">Your Accountancy dream isn’t over, Michelle. I promise to work hard and sacrifice everything to send you back to school.</span>
+                <span class="note-heart">♥</span>
+              </button>
+            </div>
+
+            <div class="tulip-bouquet-box" id="tulipBouquetBtn" role="button" tabindex="0" aria-label="Tap purple tulips">
+              <svg class="tulip-svg" id="tulipSvg" viewBox="0 0 220 250" aria-hidden="true">
+                <!-- Stems & Leaves -->
+                <path d="M110,115 C108,160 108,200 110,242" stroke="#3b0764" stroke-width="6" fill="none" stroke-linecap="round"></path>
+                <path d="M72,130 C82,170 94,205 106,242" stroke="#4c1d95" stroke-width="5.5" fill="none" stroke-linecap="round"></path>
+                <path d="M148,130 C138,170 126,205 114,242" stroke="#4c1d95" stroke-width="5.5" fill="none" stroke-linecap="round"></path>
+                <path d="M108,195 C72,175 56,195 96,225 Z" fill="#6d28d9"></path>
+                <path d="M112,188 C148,168 164,190 124,220 Z" fill="#5b21b6"></path>
+
+                <!-- Left Tulip -->
+                <g transform="translate(70,104) rotate(-14)">
+                  <path d="M-20,-18 C-24,14 -12,28 0,28 C12,28 24,14 20,-18 C12,-6 6,-22 0,-28 C-6,-22 -12,-6 -20,-18 Z" fill="#9333ea"></path>
+                  <path d="M-8,-22 C-4,-4 4,-4 8,-22 C4,-10 -4,-10 -8,-22 Z" fill="#f5d08a" opacity="0.85"></path>
+                </g>
+
+                <!-- Right Tulip -->
+                <g transform="translate(150,104) rotate(14)">
+                  <path d="M-20,-18 C-24,14 -12,28 0,28 C12,28 24,14 20,-18 C12,-6 6,-22 0,-28 C-6,-22 -12,-6 -20,-18 Z" fill="#7c3aed"></path>
+                  <path d="M-8,-22 C-4,-4 4,-4 8,-22 C4,-10 -4,-10 -8,-22 Z" fill="#f5d08a" opacity="0.85"></path>
+                </g>
+
+                <!-- Center Royal Tulip -->
+                <g transform="translate(110,84)">
+                  <path d="M-24,-22 C-28,16 -14,32 0,32 C14,32 28,16 24,-22 C14,-8 7,-26 0,-34 C-7,-26 -14,-8 -24,-22 Z" fill="#c084fc"></path>
+                  <path d="M-14,-18 C-14,12 -6,26 0,26 C6,26 14,12 14,-18 C7,-6 4,-22 0,-28 C-4,-22 -7,-6 -14,-18 Z" fill="#a855f7"></path>
+                  <circle cx="0" cy="-14" r="4" fill="#f5d08a"></circle>
+                </g>
+              </svg>
+            </div>
+
+            <div class="note-col">
+              <button class="affirm-note" type="button" data-note="3">
+                <span class="tulip-note-text">From the night I saw you in your pantulog to every moody or tired day, I love every single version of you, Bub.</span>
+                <span class="note-heart">♥</span>
+              </button>
+              <button class="affirm-note" type="button" data-note="4">
+                <span class="tulip-note-text">No matter how heavy our arguments or struggles get, I’ll never let you sleep with a heavy heart—I will always choose you, B.</span>
+                <span class="note-heart">♥</span>
+              </button>
+              <button class="affirm-note" type="button" data-note="5">
+                <span class="tulip-note-text">Happy 20th Birthday, my B. Life may test us right now, but we are going to build our success together—pangako ’yan.</span>
+                <span class="note-heart">♥</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button class="btn-primary btn-pulse" type="button" data-goto="7">
+              View Memories →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         SCREEN 7: MEMORIES COLLAGE & SPINNING CD — 7 UNIQUE FRAMES (8-14)
+         ======================================================================== -->
+    <section class="screen" id="screen-7" data-screen="7">
+      <div class="screen-inner">
+        <div class="s7-grid">
+          <div class="s7-center">
+            <div class="polaroid-card float-slow" style="max-width: 205px;">
+              <svg class="binder-clip" viewBox="0 0 40 32" aria-hidden="true">
+                <path d="M12,12 C12,3 28,3 28,12" fill="none" stroke="#f5d08a" stroke-width="2.5"></path>
+                <rect x="6" y="11" width="28" height="16" rx="3" fill="#7c3aed" stroke="#f5d08a" stroke-width="1.5"></rect>
+              </svg>
+              <div class="polaroid-img" style="aspect-ratio: 0.75 / 1;">
+                <img class="photo-slot" data-photo="8" alt="Page 7 Main Polaroid" src="assets/photo-09.jpg">
+              </div>
+            </div>
+
+            <div class="vinyl-area">
+              <div class="vinyl-stage playing" id="vinylStage">
+                <div class="vinyl-decor">
+                  <div class="vinyl-disc">
+                    <svg viewBox="0 0 160 160" aria-hidden="true">
+                      <defs>
+                        <path id="cdTextArc" d="M 80,80 m -44,0 a 44,44 0 1,1 88,0 a 44,44 0 1,1 -88,0"></path>
+                      </defs>
+                      <!-- Fine Concentric CD Data Tracks -->
+                      <circle cx="80" cy="80" r="73" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="1.2"></circle>
+                      <circle cx="80" cy="80" r="65" fill="none" stroke="rgba(20,6,34,0.35)" stroke-width="1"></circle>
+                      <circle cx="80" cy="80" r="57" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="0.9"></circle>
+                      <circle cx="80" cy="80" r="49" fill="none" stroke="rgba(20,6,34,0.32)" stroke-width="0.9"></circle>
+                      <circle cx="80" cy="80" r="34" fill="none" stroke="rgba(245,208,138,0.65)" stroke-width="1.2"></circle>
+                      <!-- Rotating Circular CD Title & Track Dots -->
+                      <text font-family="Trebuchet MS, sans-serif" font-size="7.4" font-weight="bold" letter-spacing="1.6" fill="#fcfaff">
+                        <textPath href="#cdTextArc" startOffset="4%">FOR YOU ♥ BIRTHDAY MIX ♪</textPath>
+                      </text>
+                      <!-- Clear Polycarbonate Inner Clamping Ring & Real Spindle Hole -->
+                      <circle cx="80" cy="80" r="24" fill="rgba(246,240,255,0.24)" stroke="rgba(255,255,255,0.65)" stroke-width="1.4"></circle>
+                      <circle cx="80" cy="80" r="18" fill="none" stroke="rgba(245,208,138,0.75)" stroke-width="1" stroke-dasharray="3 3"></circle>
+                      <circle cx="80" cy="80" r="10" fill="#230b3b" stroke="#f5d08a" stroke-width="2"></circle>
+                    </svg>
+                  </div>
+                  <div class="vinyl-glare" aria-hidden="true"></div>
+                </div>
+                <svg class="tonearm" viewBox="0 0 50 100" aria-hidden="true">
+                  <circle cx="28" cy="14" r="9" fill="#f5d08a" stroke="#4c1d95" stroke-width="2"></circle>
+                  <path d="M28,14 L24,66 L14,82" fill="none" stroke="#ede3ff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path>
+                  <rect x="8" y="78" width="12" height="8" rx="2" fill="#a855f7"></rect>
+                </svg>
+                <span class="cd-note n1" aria-hidden="true">♪</span>
+                <span class="cd-note n2" aria-hidden="true">♫</span>
+                <span class="cd-note n3" aria-hidden="true">♩</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="s7-strips">
+            <div class="photo-strip-white">
+              <div class="strip-slot"><img class="photo-slot" data-photo="9" alt="Page 7 White Strip 1" src="assets/photo-10.jpg"></div>
+              <div class="strip-slot"><img class="photo-slot" data-photo="10" alt="Page 7 White Strip 2" src="assets/photo-11.jpg"></div>
+              <div class="strip-slot"><img class="photo-slot" data-photo="11" alt="Page 7 White Strip 3" src="assets/photo-12.jpg"></div>
+            </div>
+            <div class="photo-strip-purple">
+              <div class="strip-slot"><img class="photo-slot" data-photo="12" alt="Page 7 Purple Strip 1" src="assets/photo-13.jpg"></div>
+              <div class="strip-slot"><img class="photo-slot" data-photo="13" alt="Page 7 Purple Strip 2" src="assets/photo-13.jpg"></div>
+              <div class="strip-slot"><img class="photo-slot" data-photo="14" alt="Page 7 Purple Strip 3" src="assets/photo-14.jpg"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn-primary btn-pulse" type="button" data-goto="8">
+            A Song For You →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         SCREEN 8: SONG DEDICATED FOR HER (SPOTIFY SCREENSHOT + MESSAGE BLOCK)
+         ======================================================================== -->
+    <section class="screen" id="screen-8" data-screen="8">
+      <div class="screen-inner">
+        <div class="s8-layout">
+          <div class="s8-media-col">
+            <div class="spotify-frame float-slow">
+              <img class="spotify-img" id="spotifyScreenshotImg" alt="Spotify song screenshot" src="assets/photo-15.jpg">
+            </div>
+
+            <div class="eq-bars active" id="s8EqBars" aria-hidden="true">
+              <span class="eq-bar"></span>
+              <span class="eq-bar"></span>
+              <span class="eq-bar"></span>
+              <span class="eq-bar"></span>
+              <span class="eq-bar"></span>
+            </div>
+
+            <p class="s8-caption" id="s8CaptionDisplay">The song that plays in your screen right now</p>
+          </div>
+
+          <div class="s8-message-col">
+            <h2 class="romantic-title s8-heading" id="s8HeadingDisplay">The song that reminds me of you</h2>
+
+            <div class="torn-paper s8-dedication-card">
+              <span class="s8-dedication-label">Why I Dedicated This Song For You ♥</span>
+              <p class="s8-dedication-text" id="s8MessageDisplay">I dedicated "Bato sa Buhangin" by MATÉO to you, Bub, because ever since you walked into my life, every single heartbeat has had color and meaning. Every time I hear it play, I picture all our quiet late-night talks, our rides together, and the peaceful feeling of coming home to you after a long day.
+
+Whenever you listen to this song, B, remember its promise—even when life tests us or people walk away, my love for you is never built on shifting sand. You are deeply loved, cherished, and chosen—today on your 20th birthday and for the rest of our lives.</p>
+            </div>
+
+            <div class="btn-row">
+              <button class="btn-primary btn-pulse" type="button" data-goto="9">
+                Final Message →
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         SCREEN 9: GRAND FINALE ("I love you, Love!") — UNIQUE FRAME (15)
+         ======================================================================== -->
+    <section class="screen" id="screen-9" data-screen="9">
+      <div class="screen-inner">
+        <div class="s9-frame">
+          <img class="s9-bg-photo photo-slot" data-photo="15" alt="Page 9 Closing Backdrop" src="assets/photo-14.jpg">
+          <div class="s9-vignette" aria-hidden="true"></div>
+
+          <div class="s9-content">
+            <div class="meta-date" id="s9DateDisplay">12/09/26</div>
+
+            <div>
+              <h2 class="romantic-title s9-heading">I love you, <span class="recipient-name">Bub</span>!</h2>
+              <p class="s9-sub" id="s9SubDisplay">Always proud of you, always here with you.</p>
+            </div>
+
+            <div class="btn-row">
+              <button class="btn-primary btn-pulse" id="heartsTriggerBtn" type="button">
+                Send More Hearts ♥
+              </button>
+              <button class="btn-secondary" type="button" data-goto="1">
+                Start Again ↺
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         STICKY PAGE INDICATOR FOOTER (PAGES 2-9)
+         ======================================================================== -->
+    <nav class="bottom-nav" id="bottomNav" aria-label="Page indicator">
+      <div class="nav-page-indicator" id="pageIndicator">Page 9 of 9</div>
+    </nav>
+
+    <!-- ========================================================================
+         CUSTOMIZE SLIDE-OVER DRAWER (EVERY SINGLE FRAME EDITABLE)
+         ======================================================================== -->
+    <div class="drawer-backdrop" id="drawerBackdrop"></div>
+    <aside class="customize-drawer" id="customizeDrawer" aria-label="Customize Scrapbook">
+      <div class="drawer-header">
+        <h2>Customize Gift</h2>
+        <button class="drawer-close" id="closeDrawerBtn" type="button" aria-label="Close customize panel">×</button>
+      </div>
+      <div class="drawer-body">
+        <div class="drawer-section-title">Personal Details</div>
+        <div class="field-group">
+          <label for="inputName">Recipient Name</label>
+          <input type="text" id="inputName" value="Love">
+        </div>
+        <div class="field-group">
+          <label for="inputDate1">Intro Date (Page 2)</label>
+          <input type="text" id="inputDate1" value="04/24/06">
+        </div>
+        <div class="field-group">
+          <label for="inputDate2">Closing Date (Page 9)</label>
+          <input type="text" id="inputDate2" value="04/24/26">
+        </div>
+        <div class="field-group">
+          <label for="inputClosingSub">Closing Subtitle (Page 9)</label>
+          <input type="text" id="inputClosingSub" value="Always proud of you, always here with you.">
+        </div>
+
+        <div class="drawer-section-title">Birthday Letter</div>
+        <div class="field-group">
+          <label for="inputLetter">Full Letter Text (Pages 4 &amp; 5)</label>
+          <textarea id="inputLetter"></textarea>
+        </div>
+
+        <div class="drawer-section-title">Page 6 — Tulip Notes</div>
+        <div class="field-group">
+          <label for="inputTulip0">Tulip Note 1 (Top Left)</label>
+          <input type="text" id="inputTulip0">
+        </div>
+        <div class="field-group">
+          <label for="inputTulip1">Tulip Note 2 (Middle Left)</label>
+          <input type="text" id="inputTulip1">
+        </div>
+        <div class="field-group">
+          <label for="inputTulip2">Tulip Note 3 (Bottom Left)</label>
+          <input type="text" id="inputTulip2">
+        </div>
+        <div class="field-group">
+          <label for="inputTulip3">Tulip Note 4 (Top Right)</label>
+          <input type="text" id="inputTulip3">
+        </div>
+        <div class="field-group">
+          <label for="inputTulip4">Tulip Note 5 (Middle Right)</label>
+          <input type="text" id="inputTulip4">
+        </div>
+        <div class="field-group">
+          <label for="inputTulip5">Tulip Note 6 (Bottom Right)</label>
+          <input type="text" id="inputTulip5">
+        </div>
+
+        <div class="drawer-section-title">Automated Background Music</div>
+        <div class="field-group">
+          <label for="inputAudioFile">Upload MP3 (Loops automatically across all pages)</label>
+          <input type="file" id="inputAudioFile" accept="audio/*">
+        </div>
+
+        <div class="drawer-section-title">Page 2 — Filmstrip Photos (4 Frames)</div>
+        <div class="photo-upload-row">
+          <img class="drawer-thumb" data-thumb="0" alt="" src="assets/photo-01.jpg">
+          <div class="photo-upload-meta">
+            <label for="photoUpload0" style="font-size:0.86rem; color:var(--accent-gold); font-weight:bold;">Filmstrip Frame 1</label>
+            <input type="file" id="photoUpload0" accept="image/*" data-slot="0">
+          </div>
+        </div>
+        <div class="photo-upload-row">
+          <img class="drawer-thumb" data-thumb="1" alt="" src="assets/photo-02.jpg">
+          <div class="photo-upload-meta">
+            <label for="photoUpload1" style="font-size:0.86rem; color:var(--accent-gold); font-weight:bold;">Filmstrip Frame 2</label>
+            <input type="file" id="photoUpload1" accept="image/*" data-slot="1">
+          </div>
+        </div>
+        <div class="photo-upload-row">
+          <img class="drawer-thumb" data-thumb="2" alt="" src="assets/photo-03.jpg">
+          <div class="photo-upload-meta">
+            <label for="photoUpload2" style="font-size:0.86rem; color:var(--accent-gold); font-weight:bold;">Filmstrip Frame 3</label>
+            <input type="file" id="photoUpload2" accept="image/*" data-slot="2">
+          </div>
+        </div>
+        <div class="photo-upload-row">
+          <img class="drawer-thumb" data-thumb="3" alt="" src="assets/photo-04.jpg">
+          <div class="photo-upload-meta">
+            <label for="photoUpload3" style="font-size:0.86rem; color:var(--accent-gold); font-weight:bold;">Filmstrip Frame 4</label>
+            <input type="file" id="photoUpload3" accept="image/*" data-slot="3">
+          </div>
+        </div>
+
+        <div class="drawer-section-title">Page 4 — Postage Stamps (4 Frames)</div>
+        <div class="photo-upload-row">
+          <img class="drawer-thumb" data-thumb="4" alt="" src="assets/photo-05.jpg">
+          <div class="photo-upload-meta">
+            <label for="photoUpload4" style="font-size:0.86rem; color:var(--accent-gold); font-weight:bold;">Stamp 1 (Top Left)</label>
+            <input type="file" id="photoUpload4" accept="image/*" data-slot="4">
+          </div>
+        </div>
+        <div class="photo-upload-row">
+          <img class="drawer-thumb" data-thumb="5" alt="" src="assets/photo-06.jpg">
+          <div class="photo-upload-meta">
+            <label for="photoUpload5" style="font-size:0.86rem; color:var(--accent-gold); font-weight:bold;">Stamp 2 (Top Right)</label>
+            <input type="file" id="photoUpload5" accept="image/*" data-slot="5">
+          </div>
+        </div>
+        <div class="photo-upload-row">
+          <img class="drawer-thumb" data-thumb="6" alt="" src="assets/photo-07.jpg">
+          <div class="photo-upload-meta">
+            <label for="photoUpload6" style="font-size:0.86rem; color:var(--accent-gold); font-weight:bold;">Stamp 3 (Bottom Left)</label>
+            <input type="file" id="photoUpload6" accept="image/*" data-slot="6">
+          </div>
+        </div>
+        <div class="photo-upload-row">
+          <img class="drawer-thumb" data-thumb="7" alt="" src="assets/photo-08.jpg">
+          <div class="photo-upload-meta">
+            <label for="photoUpload7" style="font-size:0.86rem; color:var(--accent-gold); font-weight:bold;">Stamp 4 (Bottom Right)</label>
+            <input type="file" id="photoUpload7" accept="image/*" data-slot="7">
+          </div>
+        </div>
+
+        <div class="drawer-section-title">Page 7 — Memories Collage (7 Frames)</div>
+        <div class="photo-upload-row">
+          <img class="drawer-thumb" data-thumb="8" alt="" src="assets/photo-09.jpg">
+          <div class="photo-upload-meta">
+            <label for="photoUpload8" style="font-size:0.86rem; color:var(--accent-gold); font-weight:bold;">Main Polaroid (Top Left)</label>
+            <input type="file" id="photoUpload8" accept="image/*" data-slot="8">
+          </div>
+        </div>
+        <div class="photo-upload-row">
+          <img class="drawer-thumb" data-thumb="9" alt="" src="assets/photo-10.jpg">
+          <div class="photo-upload-meta">
+            <label for="photoUpload9" style="font-size:0.86rem; color:var(--accent-gold); font-weight:bold;">White Strip — Frame 1 (Top)</label>
+            <input type="file" id="photoUpload9" accept="image/*" data-slot="9">
+          </div>
+        </div>
+        <div class="photo-upload-row">
+          <img class="drawer-thumb" data-thumb="10" alt="" src="assets/photo-11.jpg">
+          <div class="photo-upload-meta">
+            <label for="photoUpload10" style="font-size:0.86rem; color:var(--accent-gold); font-weight:bold;">White Strip — Frame 2 (Middle)</label>
+            <input type="file" id="photoUpload10" accept="image/*" data-slot="10">
+          </div>
+        </div>
+        <div class="photo-upload-row">
+          <img class="drawer-thumb" data-thumb="11" alt="" src="assets/photo-12.jpg">
+          <div class="photo-upload-meta">
+            <label for="photoUpload11" style="font-size:0.86rem; color:var(--accent-gold); font-weight:bold;">White Strip — Frame 3 (Bottom)</label>
+            <input type="file" id="photoUpload11" accept="image/*" data-slot="11">
+          </div>
+        </div>
+        <div class="photo-upload-row">
+          <img class="drawer-thumb" data-thumb="12" alt="" src="assets/photo-13.jpg">
+          <div class="photo-upload-meta">
+            <label for="photoUpload12" style="font-size:0.86rem; color:var(--accent-gold); font-weight:bold;">Purple Strip — Frame 1 (Top)</label>
+            <input type="file" id="photoUpload12" accept="image/*" data-slot="12">
+          </div>
+        </div>
+        <div class="photo-upload-row">
+          <img class="drawer-thumb" data-thumb="13" alt="" src="assets/photo-13.jpg">
+          <div class="photo-upload-meta">
+            <label for="photoUpload13" style="font-size:0.86rem; color:var(--accent-gold); font-weight:bold;">Purple Strip — Frame 2 (Middle)</label>
+            <input type="file" id="photoUpload13" accept="image/*" data-slot="13">
+          </div>
+        </div>
+        <div class="photo-upload-row">
+          <img class="drawer-thumb" data-thumb="14" alt="" src="assets/photo-14.jpg">
+          <div class="photo-upload-meta">
+            <label for="photoUpload14" style="font-size:0.86rem; color:var(--accent-gold); font-weight:bold;">Purple Strip — Frame 3 (Bottom)</label>
+            <input type="file" id="photoUpload14" accept="image/*" data-slot="14">
+          </div>
+        </div>
+
+        <div class="drawer-section-title">Page 8 — Song Dedicated For Her</div>
+        <div class="photo-upload-row">
+          <img class="drawer-thumb" id="spotifyThumbPreview" alt="" src="assets/photo-15.jpg">
+          <div class="photo-upload-meta">
+            <label for="inputSpotifyShot" style="font-size:0.86rem; color:var(--accent-gold); font-weight:bold;">Spotify Screenshot</label>
+            <input type="file" id="inputSpotifyShot" accept="image/*">
+          </div>
+        </div>
+        <div class="field-group">
+          <label for="inputS8Heading">Top Heading (Page 8)</label>
+          <input type="text" id="inputS8Heading" value="The song that reminds me of you">
+        </div>
+        <div class="field-group">
+          <label for="inputS8Caption">Caption Below Screenshot (Page 8)</label>
+          <input type="text" id="inputS8Caption" value="The song that plays in your screen right now">
+        </div>
+        <div class="field-group">
+          <label for="inputS8Message">Why I Chose This Song For You (Page 8 Message Block)</label>
+          <textarea id="inputS8Message"></textarea>
+        </div>
+
+        <div class="drawer-section-title">Page 9 — Grand Finale Background (1 Frame)</div>
+        <div class="photo-upload-row">
+          <img class="drawer-thumb" data-thumb="15" alt="" src="assets/photo-14.jpg">
+          <div class="photo-upload-meta">
+            <label for="photoUpload15" style="font-size:0.86rem; color:var(--accent-gold); font-weight:bold;">Page 9 Full Background Photo</label>
+            <input type="file" id="photoUpload15" accept="image/*" data-slot="15">
+          </div>
+        </div>
+
+        <div class="btn-row" style="margin-top: 8px;">
+          <button class="btn-primary" id="saveDrawerBtn" type="button">Apply &amp; Close</button>
+          <button class="btn-primary" id="downloadFinalBtn" type="button">Download Final Gift (.html)</button>
+          <button class="btn-secondary" id="resetDrawerBtn" type="button">Reset Defaults</button>
+        </div>
+        <p id="saveStatusHint" style="font-size:0.82rem; color:rgba(246,240,255,0.75); text-align:center; line-height:1.4;">Saved automatically on this device. Use <strong>Download Final Gift</strong> to export a permanent file.</p>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Permanently embedded gift data when exported via "Download Final Gift" -->
+  <script id="embeddedGiftData" type="application/json">{"savedAt":1796750396042,"name":"Bub","date1":"12/09/26","date2":"12/09/26","closingSub":"Always proud of you, always here with you.","letter":"Happy 20th Birthday, Bub! Happy birthday, Michelle, my B!\n\nIf you are reading this right now while we are sitting together here at Santi Cafe, with this song playing softly on your screen, take a deep breath for me first, B. I want you to really feel every single word I wrote here, because even a thousand pages wouldn't be enough to fully explain how much I love you and how much you mean to my life. I made this little gift for you because I want you to remember this exact day—December 9, 2026, the day you turned 20—for the rest of your life. And whenever you hear this song playing right now, no matter how many years pass by, I hope it instantly reminds you of me, of us, and of this exact night we shared together.\n\nYou know what, Bub? Up until now, I still catch myself smiling alone whenever I look back on how we started. It feels like it was just yesterday when I first saw you on Facebook. The very first time I saw your profile, I literally stopped in my tracks. You were so breathtakingly beautiful, B—the kind of beauty that makes someone like me wonder if I even stood a slightest chance with you. Honestly, back then, I truly thought I had zero chance. Something inside me still pushed me to try anyway. So I resorted to being playfully persistent—poking you on Facebook over and over again, practically refusing to stop. And the moment you poked me back every single time I poked you, you have no idea how fast my heart was racing. Right there and then, a tiny spark of hope lit up inside me that maybe, just maybe, I actually had a chance with you.\n\nFacebook wasn't enough for me, Bub. I saw your Instagram link embedded on your Facebook profile, so I went to check you out there too. I stalked your profile countless times before I finally gathered the courage to follow you. I practically memorized your posts before I even got to talk to you properly. Every single day, I waited for your notes and your stories—which you uploaded all the time—and without fail, I liked every single one of them. Because even when I was only admiring you from behind a screen, I kept telling myself that you were the most precious human being on earth.\n\nThen came that one late midnight that I will never forget for as long as I live. I saw your note saying you were craving \"Fried Noodles\"—which, by pure coincidence, happens to be my favorite too. Right away, I thought to myself, \"This is my chance to finally meet her in person.\" Even though it was already deep into the night, I replied to your note about the fried noodles and simply told you, \"sige.\" The second I sent that message, I did everything I possibly could just to find an open place selling fried noodles for you. I searched everywhere, refusing to give up, until I finally found one spot still open at midnight—KA FOODIES. Isn't it crazy how destiny works, B? The very place where I bought the first food I ever gave you eventually became the place where I work today as a delivery rider.\n\nOnce I got the fried noodles, I asked you what drink you wanted, and you told me \"lychee.\" Even though that was literally the very last of my money that night, Bub, I didn't hesitate for a second. I ordered it anyway. I didn't care if my pockets were completely empty afterward, because there was only one goal in my mind that night—to see you. And when I finally arrived at your house to hand you the food, and you stepped outside in your sleeping outfit... grabe, B, I was completely mesmerized. You didn't have any makeup or fancy clothes on, just your simple pantulog, yet in my eyes you were the prettiest girl I had ever laid eyes on in my entire life. The very first second I saw you in person, I got attached instantly. I never imagined that a simple midnight delivery of fried noodles and lychee would become the biggest turning point of my life. You changed everything, Bub. You saved me from being alone, and you brought real color and meaning back into my world.\n\nAfter that night, I couldn't hold myself back anymore—I immediately asked you out on a cafe date. I still laugh every time I remember what I was riding back then: an old, beaten-up manual motorcycle—manual na motor na sira-sira na, hahahaha! Looking back, it could have been embarrassing, yet do you know what made me fall even harder for you? You didn't refuse, B. You didn't complain, you didn't feel ashamed to be seen with me, and you came with me wholeheartedly. We went to TIMPLA—which instantly became our favorite cafe. I was so shy around you at first, barely knowing where to look, yet as we started talking about life, our pasts, and everything we had been through, it felt like I had known you forever. That night will always remain one of the happiest nights of my life.\n\nAnd our story didn't stop there, Bub. I asked you out again right after that, and that's when you introduced me to Dadi J. We ordered a sisig rice bowl, and to this day, it is still the best food I have ever tasted—not just because it was delicious, but because you were the one who recommended it and you were sitting right across from me. Then we went to Tawiran. Whenever I hear the name of that place or pass by it, it always reminds me of us, B. We just sat there looking up at the stars, feeling the coolest, gentlest wind, having the deepest conversations about our lives, our dreams, and everything about us. That was the exact moment I truly got to know your soul, Bub, and felt a spark I had never felt with anyone else.\n\nFrom those days onward, we went out practically every single day. We attended Simbang Gabi together and ate together right after every mass. We even spent Christmas together with your family—drinking and celebrating at your house, where I met your Ate and Kuya, who stood as your mother and father ever since your Mama and Papa passed away when you were still a child. Those days were pure happiness, B. Every single day I spent with you only made me more certain that you were the woman I wanted to spend the rest of my life with. So when we finally became official on January 7, 2026, I felt like the luckiest man alive. That was truly the best day of my life, Bub.\n\nI won't pretend that everything over these past months has been easy or smooth sailing. We've had plenty of arguments, moments of jealousy, misunderstandings, and nights when both of us got angry or exhausted. Still, I hope you always see, B, that no matter how heavy our arguments get, we always choose to fix things right away. I hate the thought of an argument lasting even a single day. I can never bear letting you go to sleep mad at me, crying, or carrying a heavy heart. I always try my hardest to be better, to do everything right, and to be as close to perfect as I can for you—not out of obligation, but because you deserve every ounce of effort in this world, and I want you to hold onto every single part of who I am.\n\nI also know how painful the recent chapters have been for us, Bub. Even though it hurt when things led to an argument and we ended up separating from your Ate and Kuya, and even though life has tested us heavily when it comes to finances, I am endlessly grateful that we are still holding each other's hands through it all. I am so happy that we are now happily living together on my side, and my heart is so full seeing how my family truly respects and accepts you as their own. And B, I want you to know how deeply proud I am of you every single day. I see how hard you work at your call center job in Ortigas while I keep hustling on the road as a delivery rider at KA FOODIES. Both of us are fighting honestly and working hard for ourselves and for the future we are building together. It isn't easy, yet the moment I see your smile when we come home to each other, every bit of my exhaustion disappears.\n\nBub, I know how deep the pain in your heart runs from everything you've lost since childhood. Your Mama and Papa left you far too early, and now even your Ate and Kuya have walked away from your side. There might be quiet nights when you feel like you're alone in this world. Listen to me closely right now, B: you will never be alone again. I am here. I am your partner, your safe place, your home, and the one who will always defend and take care of you on every day you feel weak or tired. No matter who leaves or turns their back on you, I promise you with everything I have that I will stay right beside you—through the hardships, through the comfort, through every tear, and through every victory.\n\nAnd this is my biggest promise to you on your 20th birthday, Bub: I will do everything in my power to give you the best life you truly deserve. I am willing to sacrifice everything, work twice as hard, and endure any exhaustion just to make things right for you. I have never forgotten your dream, B. I know you only got to experience one month of your first year in college as an Accountancy student before financial struggles forced you to stop, and I know how badly you want to finish your degree. Your dream is not over, Michelle. I will find a way, and I will do whatever it takes to send you back to school so you can finish your studies and become the accountant you've always dreamed of becoming. Someday, B, we will look back and laugh at everything we are struggling through today. We are going to be successful together—pangako 'yan.\n\nFor now, while we are still walking the road toward all of our dreams, let's just keep loving each other wholeheartedly every single day. Hold tight to me, Bub, and together we will overcome every single obstacle placed in front of us. I love you so much—not only when you are smiling or when everything is easy, but I love every single version of you: the playful you, the moody you, the exhausted you, the crying you, the you in your sleeping outfit, and the brave, resilient Michelle who fights through life every single day. Every single part of you, I love endlessly.\n\nHappy 20th Birthday again, Bub! I hope I made you truly happy today, and I hope you carry this night at Santi Cafe in your heart for the rest of your life. Always proud of you, B. Always choosing you, and always here with you—today, tomorrow, and forever.\n\nMahal na mahal kita,\nKalix","tulipNotes":["I see how hard you hustle at your call center job in Ortigas, Bub, and I admire your strength every single day.","Even though life took so much from you early on, B, you will never face this world alone again—I’m right beside you.","Your Accountancy dream isn’t over, Michelle. I promise to work hard and sacrifice everything to send you back to school.","From the night I saw you in your pantulog to every moody or tired day, I love every single version of you, Bub.","No matter how heavy our arguments or struggles get, I’ll never let you sleep with a heavy heart—I will always choose you, B.","Happy 20th Birthday, my B. Life may test us right now, but we are going to build our success together—pangako ’yan."],"s8Heading":"The song that reminds me of you","s8Caption":"The song that plays in your screen right now","s8Message":"I dedicated \"Bato sa Buhangin\" by MATÉO to you, Bub, because ever since you walked into my life, every single heartbeat has had color and meaning. Every time I hear it play, I picture all our quiet late-night talks, our rides together, and the peaceful feeling of coming home to you after a long day.\n\nWhenever you listen to this song, B, remember its promise—even when life tests us or people walk away, my love for you is never built on shifting sand. You are deeply loved, cherished, and chosen—today on your 20th birthday and for the rest of our lives.","photos":["assets/photo-01.jpg","assets/photo-02.jpg","assets/photo-03.jpg","assets/photo-04.jpg","assets/photo-05.jpg","assets/photo-06.jpg","assets/photo-07.jpg","assets/photo-08.jpg","assets/photo-09.jpg","assets/photo-10.jpg","assets/photo-11.jpg","assets/photo-12.jpg","assets/photo-13.jpg","assets/photo-13.jpg","assets/photo-14.jpg","assets/photo-14.jpg"],"spotifyImg":"assets/photo-15.jpg","audioDataUrl":"assets/song-01.mp3"}</script>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* ======================================================================
+         1. STATE & DEFAULT CONTENT (16 INDEPENDENT PHOTO SLOTS + SPOTIFY SHOT)
+         ====================================================================== */
+      const TOTAL_SCREENS = 9;
+      let currentScreen = 1;
+
+      const DEFAULT_LETTER =
+`Happy birthday to the one my heart keeps choosing each day. No matter where life takes us next, I'm glad I get to love you this way. Thank you for being in my life, for being someone I can care for so deeply. I don't always have the perfect words, but I hope you feel it in everything I do and in every quiet way I choose you.
+
+I've seen how far you've come, and I'm really proud of you. I know it wasn't always easy and there were days you had to carry more than you should, but you kept going anyway. Even if I don't always say it out loud, I notice your effort, your growth, and the way you keep trying despite everything.
+
+Happy birthday, Love!`;
+
+      const DEFAULT_SONG_MESSAGE =
+`I dedicated this song to you, Bub, because every single lyric reminds me of how much my life changed the moment you walked into it. Every time I hear it play, I picture all our quiet late-night talks, our rides together, and the peaceful feeling of coming home to you after a long day.
+
+Whenever you listen to this song, B, remember how deeply you are loved, cherished, and chosen—today on your 20th birthday and for the rest of our lives.`;
+
+      const DEFAULT_TULIP_NOTES = [
+        "I see how hard you hustle at your call center job in Ortigas, Bub, and I admire your strength every single day.",
+        "Even though life took so much from you early on, B, you will never face this world alone again\u2014I\u2019m right beside you.",
+        "Your Accountancy dream isn\u2019t over, Michelle. I promise to work hard and sacrifice everything to send you back to school.",
+        "From the night I saw you in your pantulog to every moody or tired day, I love every single version of you, Bub.",
+        "No matter how heavy our arguments or struggles get, I\u2019ll never let you sleep with a heavy heart\u2014I will always choose you, B.",
+        "Happy 20th Birthday, my B. Life may test us right now, but we are going to build our success together\u2014pangako \u2019yan."
+      ];
+
+      /* Dreamy Royal Purple SVG Data-URI Placeholders */
+      function makeRomanticPlaceholder(title, subtitle, c1, c2) {
+        const svg =
+          `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 320'>` +
+          `<defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0%' stop-color='${c1}'/><stop offset='100%' stop-color='${c2}'/></linearGradient></defs>` +
+          `<rect width='400' height='320' fill='url(#g)'/>` +
+          `<circle cx='165' cy='125' r='34' fill='rgba(246,240,255,0.22)'/>` +
+          `<circle cx='232' cy='132' r='30' fill='rgba(246,240,255,0.18)'/>` +
+          `<path d='M110,275 C120,195 205,195 215,275 Z' fill='rgba(246,240,255,0.18)'/>` +
+          `<path d='M185,275 C195,205 280,205 290,275 Z' fill='rgba(246,240,255,0.14)'/>` +
+          `<text x='200' y='282' text-anchor='middle' font-family='Georgia, serif' font-style='italic' font-size='20' fill='#f6f0ff'>${title}</text>` +
+          `<text x='200' y='304' text-anchor='middle' font-family='Trebuchet MS, sans-serif' font-size='12' fill='rgba(246,240,255,0.78)'>${subtitle}</text>` +
+          `</svg>`;
+        return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+      }
+
+      /* 16 independent photo slots (0-3: Page 2 Filmstrip, 4-7: Page 4 Stamps, 8-14: Page 7 Collage, 15: Page 9 Backdrop) */
+      const photoSlots = [
+        makeRomanticPlaceholder("Film Frame 1", "Upload in #settings", "#6d28d9", "#230b3b"),
+        makeRomanticPlaceholder("Film Frame 2", "Upload in #settings", "#9333ea", "#321054"),
+        makeRomanticPlaceholder("Film Frame 3", "Upload in #settings", "#7c3aed", "#1e0842"),
+        makeRomanticPlaceholder("Film Frame 4", "Upload in #settings", "#a855f7", "#2e1065"),
+        makeRomanticPlaceholder("Stamp 1", "Upload in #settings", "#7c3aed", "#230b3b"),
+        makeRomanticPlaceholder("Stamp 2", "Upload in #settings", "#9333ea", "#1e0842"),
+        makeRomanticPlaceholder("Stamp 3", "Upload in #settings", "#6d28d9", "#321054"),
+        makeRomanticPlaceholder("Stamp 4", "Upload in #settings", "#a855f7", "#230b3b"),
+        makeRomanticPlaceholder("Our Favorite Day", "Polaroid in #settings", "#6d28d9", "#230b3b"),
+        makeRomanticPlaceholder("Memory 1", "White Strip 1", "#9333ea", "#321054"),
+        makeRomanticPlaceholder("Memory 2", "White Strip 2", "#7c3aed", "#1e0842"),
+        makeRomanticPlaceholder("Memory 3", "White Strip 3", "#a855f7", "#2e1065"),
+        makeRomanticPlaceholder("Memory 4", "Purple Strip 1", "#6d28d9", "#230b3b"),
+        makeRomanticPlaceholder("Memory 5", "Purple Strip 2", "#9333ea", "#1e0842"),
+        makeRomanticPlaceholder("Memory 6", "Purple Strip 3", "#7c3aed", "#321054"),
+        makeRomanticPlaceholder("I Love You", "Page 9 Backdrop", "#5b21b6", "#140622")
+      ];
+      const DEFAULT_PHOTOS = photoSlots.slice();
+
+      function makeSpotifyPlaceholder() {
+        const svg =
+          `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 480'>` +
+          `<defs><linearGradient id='spg' x1='0' y1='0' x2='0' y2='1'><stop offset='0%' stop-color='#4c1d95'/><stop offset='100%' stop-color='#140622'/></linearGradient></defs>` +
+          `<rect width='360' height='480' rx='22' fill='url(#spg)'/>` +
+          `<text x='180' y='38' text-anchor='middle' font-family='Arial, sans-serif' font-size='11' letter-spacing='2' fill='#d8b4fe'>PLAYING FOR YOU</text>` +
+          `<rect x='45' y='62' width='270' height='240' rx='14' fill='#2e1065' stroke='#a855f7' stroke-width='2'/>` +
+          `<circle cx='180' cy='165' r='44' fill='#7c3aed' opacity='0.5'/>` +
+          `<text x='180' y='176' text-anchor='middle' font-family='Georgia, serif' font-size='34' fill='#f5d08a'>&#9835;</text>` +
+          `<text x='180' y='246' text-anchor='middle' font-family='Trebuchet MS, sans-serif' font-size='14' font-weight='bold' fill='#f6f0ff'>Spotify Screenshot Placeholder</text>` +
+          `<text x='180' y='268' text-anchor='middle' font-family='Arial, sans-serif' font-size='12' fill='#d8b4fe'>Upload in #settings</text>` +
+          `<text x='45' y='342' font-family='Trebuchet MS, sans-serif' font-size='19' font-weight='bold' fill='#ffffff'>Song Dedicated For You</text>` +
+          `<text x='45' y='364' font-family='Arial, sans-serif' font-size='13' fill='#d8b4fe'>Artist Name</text>` +
+          `<rect x='45' y='388' width='270' height='5' rx='3' fill='rgba(255,255,255,0.2)'/>` +
+          `<rect x='45' y='388' width='125' height='5' rx='3' fill='#c084fc'/>` +
+          `<circle cx='170' cy='390.5' r='6' fill='#f5d08a'/>` +
+          `<circle cx='180' cy='436' r='22' fill='#f6f0ff'/>` +
+          `<rect x='172' y='427' width='5' height='18' rx='2' fill='#230b3b'/>` +
+          `<rect x='183' y='427' width='5' height='18' rx='2' fill='#230b3b'/>` +
+          `</svg>`;
+        return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+      }
+
+      const DEFAULT_SPOTIFY_IMG = makeSpotifyPlaceholder();
+      const spotifyScreenshotImg = document.getElementById("spotifyScreenshotImg");
+      const spotifyThumbPreview = document.getElementById("spotifyThumbPreview");
+      spotifyScreenshotImg.src = DEFAULT_SPOTIFY_IMG;
+      if (spotifyThumbPreview) spotifyThumbPreview.src = DEFAULT_SPOTIFY_IMG;
+
+      /* Auto-adjust every photo container to match the uploaded photo's aspect ratio */
+      function adaptFrameToImage(img) {
+        const container = img.parentElement;
+        if (!container || img.classList.contains("s9-bg-photo")) return;
+        container.querySelectorAll(".slot-blur-bg").forEach((el) => el.remove());
+        const w = img.naturalWidth;
+        const h = img.naturalHeight;
+        if (!w || !h) return;
+        const ratio = Math.max(0.56, Math.min(1.8, w / h));
+        if (container.classList.contains("strip-slot") || container.classList.contains("stamp-img-wrap")) { container.style.aspectRatio = ""; return; }
+        container.style.aspectRatio = ratio.toFixed(3);
+        if (container.classList.contains("polaroid-img")) {
+          const card = container.closest(".polaroid-card");
+          if (card) card.style.maxWidth = "";
+        }
+      }
+
+      function renderPhotos() {
+        document.querySelectorAll(".photo-slot").forEach((img) => {
+          const idx = Number(img.getAttribute("data-photo"));
+          if (!Number.isNaN(idx) && photoSlots[idx]) {
+            img.onload = () => adaptFrameToImage(img);
+            img.src = photoSlots[idx];
+            if (img.complete && img.naturalWidth > 0) {
+              adaptFrameToImage(img);
+            }
+          }
+        });
+        document.querySelectorAll(".drawer-thumb[data-thumb]").forEach((thumb) => {
+          const idx = Number(thumb.getAttribute("data-thumb"));
+          if (!Number.isNaN(idx) && photoSlots[idx]) {
+            thumb.src = photoSlots[idx];
+          }
+        });
+      }
+
+      /* Optimize huge smartphone uploads while preserving 100% of their original aspect ratio */
+      function readAndFitImageFile(file, callback) {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const rawUrl = ev.target.result;
+          const probe = new Image();
+          probe.onload = () => {
+            const maxDim = 1280;
+            const w = probe.naturalWidth;
+            const h = probe.naturalHeight;
+            if (!w || !h || (w <= maxDim && h <= maxDim)) {
+              callback(rawUrl);
+              return;
+            }
+            const scale = maxDim / Math.max(w, h);
+            const canvas = document.createElement("canvas");
+            canvas.width = Math.round(w * scale);
+            canvas.height = Math.round(h * scale);
+            const cctx = canvas.getContext("2d");
+            cctx.drawImage(probe, 0, 0, canvas.width, canvas.height);
+            const isPng = file.type === "image/png";
+            callback(canvas.toDataURL(isPng ? "image/png" : "image/jpeg", 0.88));
+          };
+          probe.onerror = () => callback(rawUrl);
+          probe.src = rawUrl;
+        };
+        reader.readAsDataURL(file);
+      }
+
+      /* ======================================================================
+         2. 60FPS AMBIENT CANVAS (PETALS, STARDUST, BOKEH, HEARTS)
+         ====================================================================== */
+      const canvas = document.getElementById("ambientCanvas");
+      const ctx = canvas.getContext("2d");
+      let cw = 0;
+      let ch = 0;
+      let particles = [];
+
+      function resizeCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        cw = window.innerWidth;
+        ch = window.innerHeight;
+        canvas.width = Math.floor(cw * dpr);
+        canvas.height = Math.floor(ch * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function initParticles() {
+        particles = [];
+        const count = cw < 640 ? 44 : 72;
+        const colors = ["#c084fc", "#e879f9", "#f5d08a", "#a855f7", "#f6f0ff"];
+        for (let i = 0; i < count; i++) {
+          const r = Math.random();
+          const type = r < 0.42 ? "star" : r < 0.7 ? "petal" : r < 0.88 ? "bokeh" : "heart";
+          particles.push({
+            type,
+            x: Math.random() * cw,
+            y: Math.random() * ch,
+            size: type === "bokeh" ? 16 + Math.random() * 28 : type === "petal" ? 5 + Math.random() * 6 : 1.5 + Math.random() * 3.5,
+            vx: (Math.random() - 0.5) * (type === "bokeh" ? 0.25 : 0.45),
+            vy: type === "heart" ? -(0.35 + Math.random() * 0.55) : type === "petal" ? 0.35 + Math.random() * 0.55 : (Math.random() - 0.5) * 0.22,
+            alpha: type === "bokeh" ? 0.06 + Math.random() * 0.1 : 0.35 + Math.random() * 0.55,
+            phase: Math.random() * Math.PI * 2,
+            rot: Math.random() * Math.PI * 2,
+            rotSpeed: (Math.random() - 0.5) * 0.025,
+            color: colors[i % colors.length]
+          });
+        }
+      }
+
+      function drawAmbient() {
+        ctx.clearRect(0, 0, cw, ch);
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          p.phase += 0.025;
+          p.x += p.vx + (p.type === "petal" ? Math.sin(p.phase) * 0.35 : 0);
+          p.y += p.vy;
+          p.rot += p.rotSpeed;
+
+          if (p.x < -40) p.x = cw + 40;
+          if (p.x > cw + 40) p.x = -40;
+          if (p.y < -40) p.y = ch + 40;
+          if (p.y > ch + 40) p.y = -40;
+
+          ctx.save();
+          if (p.type === "star") {
+            const twinkle = p.alpha * (0.55 + 0.45 * Math.sin(p.phase * 1.8));
+            ctx.globalAlpha = twinkle;
+            ctx.fillStyle = p.color;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+            ctx.fill();
+          } else if (p.type === "bokeh") {
+            ctx.globalAlpha = p.alpha;
+            const grad = ctx.createRadialGradient(p.x, p.y, 1, p.x, p.y, p.size);
+            grad.addColorStop(0, p.color);
+            grad.addColorStop(1, "transparent");
+            ctx.fillStyle = grad;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+            ctx.fill();
+          } else if (p.type === "petal") {
+            ctx.globalAlpha = p.alpha * 0.85;
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rot);
+            ctx.fillStyle = p.color;
+            ctx.beginPath();
+            ctx.ellipse(0, 0, p.size, p.size * 0.52, 0, 0, Math.PI * 2);
+            ctx.fill();
+          } else if (p.type === "heart") {
+            ctx.globalAlpha = p.alpha * 0.7;
+            ctx.fillStyle = p.color;
+            ctx.font = Math.round(p.size * 4) + "px Arial, sans-serif";
+            ctx.fillText("♥", p.x, p.y);
+          }
+          ctx.restore();
+        }
+        requestAnimationFrame(drawAmbient);
+      }
+
+      /* ======================================================================
+         3. INTERACTIVE MAGIC SPARKLE BURSTS ON TAP / CLICK
+         ====================================================================== */
+      const fxLayer = document.getElementById("fxLayer");
+
+      function spawnMagicBurst(x, y, count = 10) {
+        const glyphs = ["✦", "✧", "♥", "★", "❀"];
+        const colors = ["#f5d08a", "#e879f9", "#c084fc", "#f6f0ff", "#a855f7"];
+        for (let i = 0; i < count; i++) {
+          const el = document.createElement("span");
+          el.className = "burst-particle";
+          el.textContent = glyphs[i % glyphs.length];
+          el.style.left = x + "px";
+          el.style.top = y + "px";
+          el.style.color = colors[i % colors.length];
+          el.style.fontSize = (12 + Math.random() * 11) + "px";
+          const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
+          const dist = 34 + Math.random() * 54;
+          el.style.setProperty("--dx", Math.cos(angle) * dist + "px");
+          el.style.setProperty("--dy", Math.sin(angle) * dist + "px");
+          el.style.setProperty("--rot", (Math.random() * 140 - 70) + "deg");
+          fxLayer.appendChild(el);
+          setTimeout(() => el.remove(), 880);
+        }
+      }
+
+      document.addEventListener("pointerdown", (e) => {
+        if (e.target.closest(".customize-drawer")) return;
+        spawnMagicBurst(e.clientX, e.clientY, 8);
+      });
+
+      /* ======================================================================
+         4. TOAST & AUTOMATED SITE-WIDE BACKGROUND MUSIC
+         ====================================================================== */
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById("toastMsg");
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove("show"), 2400);
+      }
+
+      let audioCtx = null;
+      let bgMusicStarted = false;
+      let bgMuted = false;
+      let bgMelodyTimer = null;
+      let bgStep = 0;
+      let customBgAudio = null;
+      let customAudioDataUrl = null;
+
+      const audioToggleBtn = document.getElementById("audioToggleBtn");
+      const vinylStage = document.getElementById("vinylStage");
+      const s8EqBars = document.getElementById("s8EqBars");
+
+      /* Romantic Ambient Piano / Music-Box Progression */
+      const ambientChords = [
+        [261.63, 329.63, 392.00, 523.25],
+        [220.00, 261.63, 329.63, 440.00],
+        [174.61, 220.00, 261.63, 349.23],
+        [196.00, 246.94, 293.66, 392.00]
+      ];
+
+      function unlockAudio() {
+        try {
+          if (!audioCtx) {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (Ctx) audioCtx = new Ctx();
+          }
+          if (audioCtx && audioCtx.state === "suspended") {
+            audioCtx.resume();
+          }
+        } catch (err) { /* ignore */ }
+      }
+
+      function updateAudioVisuals() {
+        const isPlaying = !bgMuted;
+        audioToggleBtn.innerHTML = bgMuted ? "&#128263;" : "&#128266;";
+        vinylStage.classList.add("playing");
+        s8EqBars.classList.toggle("active", isPlaying);
+      }
+
+      function playAmbientStep() {
+        if (bgMuted || customBgAudio) return;
+        try {
+          unlockAudio();
+          if (!audioCtx) return;
+          const chord = ambientChords[Math.floor(bgStep / 4) % ambientChords.length];
+          const noteFreq = chord[bgStep % 4];
+          const now = audioCtx.currentTime;
+
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(noteFreq, now);
+          gain.gain.setValueAtTime(0.0008, now);
+          gain.gain.exponentialRampToValueAtTime(0.045, now + 0.08);
+          gain.gain.exponentialRampToValueAtTime(0.0006, now + 1.5);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 1.55);
+
+          bgStep++;
+        } catch (err) { /* ignore */ }
+      }
+
+      function startAutomatedMusic() {
+        unlockAudio();
+        if (bgMusicStarted) {
+          if (!bgMuted && customBgAudio && customBgAudio.paused) {
+            customBgAudio.play().catch(() => {});
+          }
+          updateAudioVisuals();
+          return;
+        }
+        bgMusicStarted = true;
+        if (customBgAudio) {
+          customBgAudio.muted = bgMuted;
+          customBgAudio.play().catch(() => {});
+        } else {
+          playAmbientStep();
+          bgMelodyTimer = setInterval(playAmbientStep, 780);
+        }
+        updateAudioVisuals();
+      }
+
+      /* Start automated music on the very first user tap anywhere */
+      document.addEventListener("pointerdown", () => {
+        startAutomatedMusic();
+      }, { once: true });
+
+      audioToggleBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        if (!bgMusicStarted) {
+          startAutomatedMusic();
+          return;
+        }
+        bgMuted = !bgMuted;
+        if (customBgAudio) {
+          customBgAudio.muted = bgMuted;
+        }
+        updateAudioVisuals();
+        showToast(bgMuted ? "Music muted" : "Music playing");
+      });
+
+      function playChime(freq = 659.25, duration = 0.7) {
+        if (bgMuted) return;
+        try {
+          unlockAudio();
+          if (!audioCtx) return;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+          gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.09, audioCtx.currentTime + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.0008, audioCtx.currentTime + duration);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + duration + 0.05);
+        } catch (err) { /* ignore */ }
+      }
+
+      /* ======================================================================
+         5. NAVIGATION, SHIMMER SWEEP & PAGE INDICATOR
+         ====================================================================== */
+      const bottomNav = document.getElementById("bottomNav");
+      const pageIndicator = document.getElementById("pageIndicator");
+      const shimmerSweep = document.getElementById("shimmerSweep");
+
+      function triggerShimmer() {
+        shimmerSweep.classList.remove("active");
+        void shimmerSweep.offsetWidth;
+        shimmerSweep.classList.add("active");
+      }
+
+      function goToScreen(num) {
+        const target = Math.max(1, Math.min(TOTAL_SCREENS, num));
+        if (target === currentScreen) return;
+
+        triggerShimmer();
+        document.querySelectorAll(".screen").forEach((sec) => sec.classList.remove("active"));
+        const nextEl = document.getElementById("screen-" + target);
+        if (nextEl) {
+          nextEl.classList.add("active");
+          nextEl.scrollTop = 0;
+        }
+        currentScreen = target;
+        updateNavUI();
+
+        if (currentScreen === 9) {
+          launchHearts(22);
+        }
+      }
+
+      function updateNavUI() {
+        bottomNav.classList.toggle("visible", currentScreen > 1);
+        pageIndicator.textContent = "Page " + currentScreen + " of " + TOTAL_SCREENS;
+      }
+
+      document.querySelectorAll("[data-goto]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const dest = Number(btn.getAttribute("data-goto"));
+          if (dest) goToScreen(dest);
+        });
+      });
+
+      /* ======================================================================
+         6. SCREEN 1: ENVELOPE OPENING
+         ====================================================================== */
+      const landingEnvelope = document.getElementById("landingEnvelope");
+      const openEnvelopeBtn = document.getElementById("openEnvelopeBtn");
+
+      function openLandingEnvelope() {
+        startAutomatedMusic();
+        if (landingEnvelope.classList.contains("opening")) return;
+        landingEnvelope.classList.add("opening");
+        playChime(523.25, 0.8);
+        setTimeout(() => playChime(659.25, 0.9), 140);
+        const rect = landingEnvelope.getBoundingClientRect();
+        spawnMagicBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 18);
+        setTimeout(() => {
+          goToScreen(2);
+          setTimeout(() => landingEnvelope.classList.remove("opening"), 600);
+        }, 720);
+      }
+
+      landingEnvelope.addEventListener("click", openLandingEnvelope);
+      openEnvelopeBtn.addEventListener("click", openLandingEnvelope);
+
+      /* ======================================================================
+         7. SCREEN 4: TAP LETTER PREVIEW TO OPEN FULL LETTER
+         ====================================================================== */
+      document.getElementById("openLetterCard").addEventListener("click", () => goToScreen(5));
+
+      /* ======================================================================
+         8. SCREEN 6: INTERACTIVE TULIPS & HARP NOTES
+         ====================================================================== */
+      const harpScale = [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5];
+      const tulipSvg = document.getElementById("tulipSvg");
+
+      function bloomTulips(freq) {
+        playChime(freq, 0.95);
+        tulipSvg.classList.add("blooming");
+        setTimeout(() => tulipSvg.classList.remove("blooming"), 700);
+      }
+
+      document.getElementById("tulipBouquetBtn").addEventListener("click", (e) => {
+        bloomTulips(harpScale[Math.floor(Math.random() * harpScale.length)]);
+        spawnMagicBurst(e.clientX || window.innerWidth / 2, e.clientY || window.innerHeight / 2, 14);
+      });
+
+      document.querySelectorAll(".affirm-note").forEach((note) => {
+        note.addEventListener("click", () => {
+          note.classList.toggle("highlighted");
+          const idx = Number(note.getAttribute("data-note")) || 0;
+          bloomTulips(harpScale[idx % harpScale.length]);
+        });
+      });
+
+      /* ======================================================================
+         9. SCREEN 9: GRAND FINALE HEART & SPARKLE SHOWER
+         ====================================================================== */
+      function launchHearts(count) {
+        const symbols = ["♥", "✦", "❤", "✧", "❀"];
+        const colors = ["#e879f9", "#f5d08a", "#c084fc", "#f6f0ff", "#a855f7"];
+        for (let i = 0; i < count; i++) {
+          setTimeout(() => {
+            const h = document.createElement("span");
+            h.className = "floating-heart";
+            h.textContent = symbols[i % symbols.length];
+            h.style.color = colors[i % colors.length];
+            h.style.left = (6 + Math.random() * 88) + "vw";
+            h.style.fontSize = (18 + Math.random() * 18) + "px";
+            h.style.animationDuration = (2.6 + Math.random() * 1.5) + "s";
+            fxLayer.appendChild(h);
+            setTimeout(() => h.remove(), 4400);
+          }, i * 95);
+        }
+      }
+
+      document.getElementById("heartsTriggerBtn").addEventListener("click", () => {
+        playChime(783.99, 0.8);
+        launchHearts(26);
+      });
+
+      /* ======================================================================
+         10. URL-ONLY SETTINGS (/settings, #settings, ?settings), AUTO-SAVE & EXPORT
+         ====================================================================== */
+      const closeDrawerBtn = document.getElementById("closeDrawerBtn");
+      const saveDrawerBtn = document.getElementById("saveDrawerBtn");
+      const downloadFinalBtn = document.getElementById("downloadFinalBtn");
+      const resetDrawerBtn = document.getElementById("resetDrawerBtn");
+      const customizeDrawer = document.getElementById("customizeDrawer");
+      const drawerBackdrop = document.getElementById("drawerBackdrop");
+      const saveStatusHint = document.getElementById("saveStatusHint");
+
+      /* Detect /settings path (hosted), #settings hash, or ?settings query (works on local files too) */
+      function isSettingsUrl() {
+        try {
+          const path = (window.location.pathname || "").toLowerCase().replace(/\/+$/, "");
+          const hash = (window.location.hash || "").toLowerCase().replace(/^#\/?/, "").replace(/\/+$/, "");
+          const params = new URLSearchParams(window.location.search || "");
+          return path.endsWith("/settings") || hash === "settings" || params.has("settings");
+        } catch (err) {
+          return false;
+        }
+      }
+
+      function toggleDrawer(open) {
+        customizeDrawer.classList.toggle("open", open);
+        drawerBackdrop.classList.toggle("open", open);
+        if (!open && window.location.hash.toLowerCase().replace(/^#\/?/, "").replace(/\/+$/, "") === "settings") {
+          try {
+            history.replaceState(null, "", window.location.pathname + window.location.search);
+          } catch (err) { /* ignore on restricted origins */ }
+        }
+      }
+
+      window.addEventListener("hashchange", () => {
+        if (isSettingsUrl()) toggleDrawer(true);
+      });
+
+      closeDrawerBtn.addEventListener("click", () => toggleDrawer(false));
+      saveDrawerBtn.addEventListener("click", () => {
+        persistCurrentState(true);
+        toggleDrawer(false);
+        showToast("Changes saved!");
+      });
+      drawerBackdrop.addEventListener("click", () => toggleDrawer(false));
+
+      const inputName = document.getElementById("inputName");
+      const inputDate1 = document.getElementById("inputDate1");
+      const inputDate2 = document.getElementById("inputDate2");
+      const inputClosingSub = document.getElementById("inputClosingSub");
+      const inputLetter = document.getElementById("inputLetter");
+      const tulipInputs = [
+        document.getElementById("inputTulip0"),
+        document.getElementById("inputTulip1"),
+        document.getElementById("inputTulip2"),
+        document.getElementById("inputTulip3"),
+        document.getElementById("inputTulip4"),
+        document.getElementById("inputTulip5")
+      ];
+      const inputAudioFile = document.getElementById("inputAudioFile");
+      const inputSpotifyShot = document.getElementById("inputSpotifyShot");
+      const inputS8Heading = document.getElementById("inputS8Heading");
+      const inputS8Caption = document.getElementById("inputS8Caption");
+      const inputS8Message = document.getElementById("inputS8Message");
+
+      const fullLetterDisplay = document.getElementById("fullLetterDisplay");
+      const s4PreviewText = document.getElementById("s4PreviewText");
+      const s8MessageDisplay = document.getElementById("s8MessageDisplay");
+
+      function updateLetterText(text) {
+        fullLetterDisplay.textContent = text;
+        const trimmed = text.replace(/\s+/g, " ").trim();
+        s4PreviewText.textContent = trimmed.length > 140 ? trimmed.slice(0, 140) + "..." : trimmed;
+      }
+
+      function updateTulipNotesDisplay(notesArray) {
+        document.querySelectorAll(".affirm-note").forEach((btn) => {
+          const idx = Number(btn.getAttribute("data-note"));
+          const textEl = btn.querySelector(".tulip-note-text");
+          if (!Number.isNaN(idx) && textEl && notesArray[idx] !== undefined) {
+            textEl.textContent = notesArray[idx];
+          }
+        });
+      }
+
+      function setCustomAudioFromUrl(dataUrl, shouldPlay) {
+        customAudioDataUrl = dataUrl || null;
+        if (bgMelodyTimer) {
+          clearInterval(bgMelodyTimer);
+          bgMelodyTimer = null;
+        }
+        if (customBgAudio) {
+          customBgAudio.pause();
+          customBgAudio = null;
+        }
+        if (!customAudioDataUrl) return;
+        customBgAudio = new Audio(customAudioDataUrl);
+        customBgAudio.loop = true;
+        customBgAudio.muted = bgMuted;
+        if (shouldPlay) {
+          bgMusicStarted = true;
+          customBgAudio.play().catch(() => {});
+          updateAudioVisuals();
+        }
+      }
+
+
+      /* Convert hosted asset URLs to data URLs (used for the offline "Download Final Gift" export) */
+      const _dataUrlCache = {};
+      async function toDataUrl(u) {
+        if (!u || /^data:/i.test(u)) return u;
+        if (_dataUrlCache[u]) return _dataUrlCache[u];
+        const res = await fetch(u);
+        const blob = await res.blob();
+        const out = await new Promise((resolve, reject) => {
+          const r = new FileReader();
+          r.onload = () => resolve(r.result);
+          r.onerror = () => reject(r.error);
+          r.readAsDataURL(blob);
+        });
+        _dataUrlCache[u] = out;
+        return out;
+      }
+
+      /* Collect full state object for IndexedDB auto-save & HTML export */
+      function collectGiftState() {
+        return {
+          savedAt: Date.now(),
+          name: inputName.value.trim() || "Love",
+          date1: inputDate1.value || "04/24/06",
+          date2: inputDate2.value || "04/24/26",
+          closingSub: inputClosingSub.value || "Always proud of you, always here with you.",
+          letter: inputLetter.value || DEFAULT_LETTER,
+          tulipNotes: tulipInputs.map((inp, i) => (inp && inp.value.trim() ? inp.value.trim() : DEFAULT_TULIP_NOTES[i])),
+          s8Heading: inputS8Heading.value || "The song that reminds me of you",
+          s8Caption: inputS8Caption.value || "The song that plays in your screen right now",
+          s8Message: inputS8Message.value || DEFAULT_SONG_MESSAGE,
+          photos: photoSlots.slice(),
+          spotifyImg: spotifyScreenshotImg.src || DEFAULT_SPOTIFY_IMG,
+          audioDataUrl: customAudioDataUrl
+        };
+      }
+
+      /* Hydrate DOM & inputs from a saved or embedded gift state */
+      function applyGiftState(state) {
+        if (!state || typeof state !== "object") return;
+        const name = state.name || "Love";
+        const date1 = state.date1 || "04/24/06";
+        const date2 = state.date2 || "04/24/26";
+        const closingSub = state.closingSub || "Always proud of you, always here with you.";
+        const letter = state.letter || DEFAULT_LETTER;
+        const notes = Array.isArray(state.tulipNotes) && state.tulipNotes.length === 6
+          ? state.tulipNotes.map((n, i) => (n && n.trim() ? n : DEFAULT_TULIP_NOTES[i]))
+          : DEFAULT_TULIP_NOTES.slice();
+        const s8Heading = state.s8Heading || "The song that reminds me of you";
+        const s8Caption = state.s8Caption || "The song that plays in your screen right now";
+        const s8Message = state.s8Message || DEFAULT_SONG_MESSAGE;
+
+        inputName.value = name;
+        inputDate1.value = date1;
+        inputDate2.value = date2;
+        inputClosingSub.value = closingSub;
+        inputLetter.value = letter;
+        tulipInputs.forEach((inp, i) => {
+          if (inp) inp.value = notes[i];
+        });
+        inputS8Heading.value = s8Heading;
+        inputS8Caption.value = s8Caption;
+        inputS8Message.value = s8Message;
+
+        document.querySelectorAll(".recipient-name").forEach((el) => (el.textContent = name));
+        document.getElementById("s2DateDisplay").textContent = date1;
+        document.getElementById("s9DateDisplay").textContent = date2;
+        document.getElementById("s9SubDisplay").textContent = closingSub;
+        document.getElementById("s8HeadingDisplay").textContent = s8Heading;
+        document.getElementById("s8CaptionDisplay").textContent = s8Caption;
+        s8MessageDisplay.textContent = s8Message;
+        updateLetterText(letter);
+        updateTulipNotesDisplay(notes);
+
+        if (Array.isArray(state.photos)) {
+          if (state.photos.length === 5) {
+            /* Migrate legacy 5-slot save into all 16 independent frames seamlessly */
+            const p = state.photos;
+            const legacyMap = [0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 4];
+            for (let i = 0; i < photoSlots.length; i++) {
+              if (p[legacyMap[i]]) photoSlots[i] = p[legacyMap[i]];
+            }
+          } else {
+            for (let i = 0; i < photoSlots.length; i++) {
+              if (state.photos[i]) photoSlots[i] = state.photos[i];
+            }
+          }
+          renderPhotos();
+        }
+
+        if (state.spotifyImg) {
+          spotifyScreenshotImg.src = state.spotifyImg;
+          if (spotifyThumbPreview) spotifyThumbPreview.src = state.spotifyImg;
+        }
+
+        if (state.audioDataUrl) {
+          setCustomAudioFromUrl(state.audioDataUrl, false);
+        }
+      }
+
+      /* IndexedDB helper for large persistent saves (photos + MP3 survive laptop restarts) */
+      const DB_NAME = "RoyalPurpleScrapbookDB";
+      const DB_STORE = "giftState";
+      const DB_KEY = "current";
+
+      function openGiftDB() {
+        return new Promise((resolve, reject) => {
+          if (!window.indexedDB) {
+            reject(new Error("IndexedDB unavailable"));
+            return;
+          }
+          const req = window.indexedDB.open(DB_NAME, 1);
+          req.onupgradeneeded = () => {
+            const db = req.result;
+            if (!db.objectStoreNames.contains(DB_STORE)) {
+              db.createObjectStore(DB_STORE);
+            }
+          };
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => reject(req.error);
+        });
+      }
+
+      async function saveToIndexedDB(state) {
+        const db = await openGiftDB();
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction(DB_STORE, "readwrite");
+          tx.objectStore(DB_STORE).put(state, DB_KEY);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error);
+        });
+      }
+
+      async function loadFromIndexedDB() {
+        const db = await openGiftDB();
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction(DB_STORE, "readonly");
+          const req = tx.objectStore(DB_STORE).get(DB_KEY);
+          req.onsuccess = () => resolve(req.result || null);
+          req.onerror = () => reject(req.error);
+        });
+      }
+
+      async function clearIndexedDB() {
+        const db = await openGiftDB();
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction(DB_STORE, "readwrite");
+          tx.objectStore(DB_STORE).delete(DB_KEY);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error);
+        });
+      }
+
+      function readEmbeddedGiftData() {
+        try {
+          const el = document.getElementById("embeddedGiftData");
+          if (!el || !el.textContent) return null;
+          const parsed = JSON.parse(el.textContent);
+          return parsed && Object.keys(parsed).length > 0 ? parsed : null;
+        } catch (err) {
+          return null;
+        }
+      }
+
+      let saveDebounce = null;
+      function persistCurrentState(immediate = false) {
+        const runSave = async () => {
+          const state = collectGiftState();
+          try {
+            await saveToIndexedDB(state);
+            saveStatusHint.innerHTML = "Saved automatically on this device. Use <strong>Download Final Gift</strong> to export a permanent file.";
+          } catch (err) {
+            try {
+              localStorage.setItem("royalPurpleScrapbookText", JSON.stringify({
+                savedAt: state.savedAt,
+                name: state.name,
+                date1: state.date1,
+                date2: state.date2,
+                closingSub: state.closingSub,
+                letter: state.letter,
+                tulipNotes: state.tulipNotes,
+                s8Heading: state.s8Heading,
+                s8Caption: state.s8Caption,
+                s8Message: state.s8Message
+              }));
+            } catch (e2) { /* ignore */ }
+          }
+        };
+
+        clearTimeout(saveDebounce);
+        if (immediate) {
+          runSave();
+        } else {
+          saveDebounce = setTimeout(runSave, 350);
+        }
+      }
+
+      async function restoreSavedOrEmbeddedState() {
+        const embedded = readEmbeddedGiftData();
+        let stored = null;
+        try {
+          stored = await loadFromIndexedDB();
+        } catch (err) {
+          try {
+            const raw = localStorage.getItem("royalPurpleScrapbookText");
+            if (raw) stored = JSON.parse(raw);
+          } catch (e2) { /* ignore */ }
+        }
+
+        if (embedded && stored) {
+          applyGiftState((stored.savedAt || 0) >= (embedded.savedAt || 0) ? stored : embedded);
+        } else if (stored) {
+          applyGiftState(stored);
+        } else if (embedded) {
+          applyGiftState(embedded);
+        }
+      }
+
+      /* Export a standalone .html file with all photos, text, Spotify shot & MP3 baked in */
+      downloadFinalBtn.addEventListener("click", async () => {
+        try {
+          showToast("Preparing your file...");
+          const state = collectGiftState();
+          state.photos = await Promise.all((state.photos || []).map(toDataUrl));
+          state.spotifyImg = await toDataUrl(state.spotifyImg);
+          state.audioDataUrl = await toDataUrl(state.audioDataUrl);
+          const clone = document.documentElement.cloneNode(true);
+          for (const im of Array.from(clone.querySelectorAll("img[src]"))) {
+            const src = im.getAttribute("src");
+            if (src && !/^data:/i.test(src)) im.setAttribute("src", await toDataUrl(src));
+          }
+
+          /* Reset UI runtime state in the exported copy so it starts fresh on Screen 1 */
+          clone.querySelectorAll(".screen").forEach((sec) => {
+            sec.classList.toggle("active", sec.id === "screen-1");
+          });
+          const cloneDrawer = clone.querySelector("#customizeDrawer");
+          const cloneBackdrop = clone.querySelector("#drawerBackdrop");
+          const cloneNav = clone.querySelector("#bottomNav");
+          const cloneFx = clone.querySelector("#fxLayer");
+          const cloneToast = clone.querySelector("#toastMsg");
+          const cloneEnv = clone.querySelector("#landingEnvelope");
+          if (cloneDrawer) cloneDrawer.classList.remove("open");
+          if (cloneBackdrop) cloneBackdrop.classList.remove("open");
+          if (cloneNav) cloneNav.classList.remove("visible");
+          if (cloneFx) cloneFx.innerHTML = "";
+          if (cloneToast) {
+            cloneToast.classList.remove("show");
+            cloneToast.textContent = "";
+          }
+          if (cloneEnv) cloneEnv.classList.remove("opening");
+
+          /* Embed serialized state safely inside #embeddedGiftData */
+          const dataNode = clone.querySelector("#embeddedGiftData");
+          if (dataNode) {
+            dataNode.textContent = JSON.stringify(state).replace(/<\//g, "<\\/");
+          }
+
+          const finalHtml = "<!DOCTYPE html>\n" + clone.outerHTML;
+          const blob = new Blob([finalHtml], { type: "text/html;charset=utf-8" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          const safeName = (state.name || "love").replace(/[^a-z0-9]+/gi, "_").toLowerCase();
+          a.href = url;
+          a.download = "birthday_gift_for_" + safeName + ".html";
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 1500);
+          showToast("Final gift downloaded! Ready to send or host.");
+        } catch (err) {
+          showToast("Could not export file in this browser.");
+        }
+      });
+
+      inputLetter.value = DEFAULT_LETTER;
+      updateLetterText(DEFAULT_LETTER);
+      inputS8Message.value = DEFAULT_SONG_MESSAGE;
+      s8MessageDisplay.textContent = DEFAULT_SONG_MESSAGE;
+
+      tulipInputs.forEach((inp, i) => {
+        if (inp) {
+          inp.value = DEFAULT_TULIP_NOTES[i];
+          inp.addEventListener("input", () => {
+            const updated = tulipInputs.map((el, idx) => (el && el.value.trim() ? el.value : DEFAULT_TULIP_NOTES[idx]));
+            updateTulipNotesDisplay(updated);
+            persistCurrentState();
+          });
+        }
+      });
+      updateTulipNotesDisplay(DEFAULT_TULIP_NOTES);
+
+      inputName.addEventListener("input", () => {
+        const val = inputName.value.trim() || "Love";
+        document.querySelectorAll(".recipient-name").forEach((el) => (el.textContent = val));
+        persistCurrentState();
+      });
+
+      inputDate1.addEventListener("input", () => {
+        document.getElementById("s2DateDisplay").textContent = inputDate1.value || "04/24/06";
+        persistCurrentState();
+      });
+
+      inputDate2.addEventListener("input", () => {
+        document.getElementById("s9DateDisplay").textContent = inputDate2.value || "04/24/26";
+        persistCurrentState();
+      });
+
+      inputClosingSub.addEventListener("input", () => {
+        document.getElementById("s9SubDisplay").textContent = inputClosingSub.value || "Always proud of you, always here with you.";
+        persistCurrentState();
+      });
+
+      inputLetter.addEventListener("input", () => {
+        updateLetterText(inputLetter.value);
+        persistCurrentState();
+      });
+
+      inputS8Heading.addEventListener("input", () => {
+        document.getElementById("s8HeadingDisplay").textContent = inputS8Heading.value || "The song that reminds me of you";
+        persistCurrentState();
+      });
+
+      inputS8Caption.addEventListener("input", () => {
+        document.getElementById("s8CaptionDisplay").textContent = inputS8Caption.value || "The song that plays in your screen right now";
+        persistCurrentState();
+      });
+
+      inputS8Message.addEventListener("input", () => {
+        s8MessageDisplay.textContent = inputS8Message.value;
+        persistCurrentState();
+      });
+
+      inputAudioFile.addEventListener("change", (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          setCustomAudioFromUrl(ev.target.result, true);
+          persistCurrentState(true);
+          showToast("Background MP3 saved & playing across all pages!");
+        };
+        reader.readAsDataURL(file);
+      });
+
+      inputSpotifyShot.addEventListener("change", (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        readAndFitImageFile(file, (fittedUrl) => {
+          spotifyScreenshotImg.src = fittedUrl;
+          if (spotifyThumbPreview) spotifyThumbPreview.src = fittedUrl;
+          persistCurrentState(true);
+          showToast("Spotify screenshot fitted & saved on Page 8!");
+        });
+      });
+
+      document.querySelectorAll('input[type="file"][data-slot]').forEach((input) => {
+        input.addEventListener("change", (e) => {
+          const file = e.target.files && e.target.files[0];
+          const slot = Number(input.getAttribute("data-slot"));
+          if (!file || Number.isNaN(slot)) return;
+          readAndFitImageFile(file, (fittedUrl) => {
+            photoSlots[slot] = fittedUrl;
+            renderPhotos();
+            persistCurrentState(true);
+            showToast("Frame photo updated & saved!");
+          });
+        });
+      });
+
+      resetDrawerBtn.addEventListener("click", async () => {
+        for (let i = 0; i < DEFAULT_PHOTOS.length; i++) {
+          photoSlots[i] = DEFAULT_PHOTOS[i];
+        }
+        renderPhotos();
+        setCustomAudioFromUrl(null, false);
+        applyGiftState({
+          name: "Love",
+          date1: "04/24/06",
+          date2: "04/24/26",
+          closingSub: "Always proud of you, always here with you.",
+          letter: DEFAULT_LETTER,
+          tulipNotes: DEFAULT_TULIP_NOTES.slice(),
+          s8Heading: "The song that reminds me of you",
+          s8Caption: "The song that plays in your screen right now",
+          s8Message: DEFAULT_SONG_MESSAGE,
+          spotifyImg: DEFAULT_SPOTIFY_IMG
+        });
+        try {
+          await clearIndexedDB();
+          localStorage.removeItem("royalPurpleScrapbookText");
+        } catch (err) { /* ignore */ }
+        showToast("Defaults restored!");
+      });
+
+      /* ======================================================================
+         11. INITIALIZE ON LOAD
+         ====================================================================== */
+      window.addEventListener("resize", () => {
+        resizeCanvas();
+        initParticles();
+        renderPhotos();
+      });
+
+      window.onload = async function () {
+        resizeCanvas();
+        initParticles();
+        drawAmbient();
+        renderPhotos();
+        await restoreSavedOrEmbeddedState();
+        updateNavUI();
+        if (isSettingsUrl()) {
+          toggleDrawer(true);
+        }
+      };
+    })();
+  </script>
+
+</body></html>
